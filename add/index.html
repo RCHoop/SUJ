@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Standing Up For Jesus</title>
+<meta name="description" content="Put Standing Up For Jesus on your phone's home screen in three taps.">
+<meta name="theme-color" content="#0c1a36">
+<meta name="apple-mobile-web-app-title" content="Stand Up">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<link rel="icon" type="image/png" href="../icon-512.png">
+<link rel="manifest" href="../site.webmanifest">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Tinos:wght@700&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--navy:#13254a;--navy2:#0c1a36;--gold:#d9a441;--gold2:#f2c867}
+html,body{margin:0}
+body{background:var(--navy2);color:#fff;font:18px/1.55 "Source Sans 3",system-ui,sans-serif;padding:env(safe-area-inset-top,0) 0 env(safe-area-inset-bottom,0)}
+main{max-width:560px;margin:0 auto;padding:26px 18px 40px}
+h1,h2{font-family:Tinos,Georgia,serif;margin:0;line-height:1.15}
+.top{display:grid;grid-template-columns:84px minmax(0,1fr);gap:16px;align-items:center}
+.appicon{width:84px;height:84px;display:block;border-radius:20px;box-shadow:0 8px 22px -10px #000}
+h1{font-size:clamp(28px,7.5vw,36px);color:var(--gold2)}
+.top p{margin:.35em 0 0;color:#dfe5f3}
+.card{margin-top:22px;background:var(--navy);border:3px solid var(--gold);border-radius:18px;padding:18px 18px 20px}
+.card h2{font-size:24px;color:var(--gold2)}
+.card .tip{margin:.5em 0 0;color:#dfe5f3;font-size:16px}
+ol{counter-reset:k;list-style:none;padding:0;margin:14px 0 0;display:grid;gap:14px}
+li{counter-increment:k;display:grid;grid-template-columns:36px minmax(0,1fr);gap:12px;align-items:start}
+li::before{content:counter(k);width:34px;height:34px;border-radius:50%;background:var(--gold);color:#16130a;font-weight:700;display:grid;place-items:center;font-size:18px}
+li span{padding-top:3px}
+b{color:#fff}
+.ico{display:inline-block;width:22px;height:22px;vertical-align:-4px;margin:0 2px}
+.btn{display:flex;justify-content:center;align-items:center;min-height:56px;margin-top:24px;border-radius:12px;background:var(--gold);color:#16130a;font-weight:700;font-size:19px;text-decoration:none}
+.btn.ghost{background:transparent;color:#fff;border:2px solid var(--gold);margin-top:12px;font-family:inherit;width:100%;cursor:pointer}
+.share{margin-top:28px;text-align:center}
+.share h2{font-size:22px;color:var(--gold2)}
+.share p{margin:.4em 0 0;color:#dfe5f3;font-size:16px}
+.qr{width:min(220px,64vw);margin:14px auto 0;padding:10px;background:#fff;border:3px solid var(--gold);border-radius:16px}
+.qr svg{display:block;width:100%;height:auto}
+.ok{color:var(--gold2);font-size:16px;margin:.6em 0 0}
+footer{margin-top:30px;text-align:center;color:#b9c0d3;font-size:15px}
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<main>
+  <div class="top">
+    <svg viewBox="0 0 100 100" aria-hidden="true" class="appicon"><rect width="100" height="100" rx="22" fill="#0c1a36"/><g transform="translate(50 50) scale(.8) translate(-50 -50)"><path id="burst" fill="#d9a441"/><circle cx="50" cy="50" r="22" fill="#fbf1dc" stroke="#d9a441" stroke-width="3"/><rect x="46" y="34" width="8" height="34" fill="#13254a"/><rect x="37" y="42" width="26" height="7" fill="#13254a"/></g></svg>
+    <div><h1>Put us on your phone</h1><p>Three taps puts our gold cross with your apps. One tap brings you back any time.</p></div>
+  </div>
+
+  <section class="card" id="iphone">
+    <h2>iPhone</h2>
+    <p class="tip" id="notsafari" hidden>First open this page in <b>Safari</b>. If you got here from a text or an app, tap the compass or "Open in Safari."</p>
+    <ol>
+      <li><span>Tap the <b>Share</b> button <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="#f2c867" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12M8 7l4-4 4 4"/><path d="M6 11H5v10h14V11h-1"/></svg>, the square with the arrow. If you don't see it, tap the <b>three dots</b> first.</span></li>
+      <li><span>Scroll down and tap <b>Add to Home Screen</b>. You may need to tap <b>View More</b> to find it.</span></li>
+      <li><span>Tap <b>Add</b>. Look for the gold cross on your home screen.</span></li>
+    </ol>
+  </section>
+
+  <section class="card" id="android">
+    <h2>Android</h2>
+    <p class="tip">Use <b>Chrome</b>.</p>
+    <ol>
+      <li><span>Tap the <b>three dots</b> at the top right.</span></li>
+      <li><span>Tap <b>Add to Home screen</b>.</span></li>
+      <li><span>Tap <b>Install</b> or <b>Add</b>. Look for the gold cross on your home screen.</span></li>
+    </ol>
+  </section>
+
+  <a class="btn" id="home" href="../">Go to Standing Up For Jesus</a>
+
+  <section class="share">
+    <h2>Pass it on</h2>
+    <p>Let a friend point their phone's camera at this code to get these same steps.</p>
+    <div class="qr"><svg viewBox="0 0 33 33" xmlns="http://www.w3.org/2000/svg" class="segno" role="img"><title>QR code for the Add to your phone page</title><path fill="#fff" d="M0 0h33v33h-33z"/><path class="qrline" stroke="#0c1a36" d="M2 2.5h7m1 0h3m1 0h4m1 0h4m1 0h7m-29 1h1m5 0h1m1 0h6m2 0h2m2 0h1m1 0h1m5 0h1m-29 1h1m1 0h3m1 0h1m2 0h1m1 0h2m3 0h1m1 0h1m1 0h1m1 0h1m1 0h3m1 0h1m-29 1h1m1 0h3m1 0h1m1 0h2m1 0h2m1 0h2m1 0h1m1 0h1m2 0h1m1 0h3m1 0h1m-29 1h1m1 0h3m1 0h1m3 0h3m1 0h1m1 0h1m2 0h2m1 0h1m1 0h3m1 0h1m-29 1h1m5 0h1m3 0h1m2 0h1m1 0h5m2 0h1m5 0h1m-29 1h7m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h7m-21 1h3m1 0h1m2 0h6m-21 1h1m1 0h2m1 0h3m1 0h5m1 0h3m1 0h1m2 0h1m2 0h1m1 0h2m-28 1h3m4 0h4m1 0h3m1 0h8m3 0h1m-29 1h1m1 0h2m1 0h2m1 0h1m1 0h2m1 0h1m4 0h1m2 0h2m1 0h1m1 0h2m-25 1h1m1 0h1m1 0h2m3 0h1m3 0h1m1 0h4m1 0h2m3 0h1m-28 1h2m2 0h2m1 0h1m1 0h2m2 0h2m4 0h1m4 0h2m-27 1h1m2 0h3m1 0h1m2 0h1m1 0h1m1 0h1m2 0h3m1 0h2m3 0h3m-29 1h1m1 0h1m1 0h1m1 0h1m1 0h1m3 0h2m3 0h1m1 0h1m2 0h1m3 0h3m-29 1h2m5 0h3m2 0h1m1 0h1m1 0h1m4 0h1m5 0h1m-28 1h2m3 0h2m1 0h2m2 0h1m1 0h2m1 0h4m2 0h3m1 0h1m-26 1h1m1 0h2m1 0h1m1 0h1m4 0h3m1 0h1m1 0h1m2 0h1m1 0h3m-28 1h1m3 0h1m1 0h2m4 0h4m6 0h2m2 0h1m-24 1h3m2 0h4m1 0h2m1 0h3m3 0h2m2 0h1m-26 1h2m1 0h1m1 0h1m4 0h1m1 0h2m1 0h1m1 0h9m-19 1h1m1 0h1m5 0h5m3 0h5m-29 1h7m1 0h5m1 0h1m4 0h2m1 0h1m1 0h2m1 0h1m-28 1h1m5 0h1m1 0h2m1 0h4m5 0h1m3 0h2m1 0h2m-29 1h1m1 0h3m1 0h1m2 0h1m2 0h1m2 0h1m1 0h2m1 0h5m1 0h2m-28 1h1m1 0h3m1 0h1m1 0h5m2 0h2m2 0h3m1 0h3m2 0h1m-29 1h1m1 0h3m1 0h1m1 0h1m2 0h2m4 0h4m2 0h1m2 0h1m1 0h1m-29 1h1m5 0h1m5 0h4m4 0h1m4 0h1m1 0h1m-28 1h7m1 0h2m1 0h1m1 0h2m3 0h6m1 0h1m1 0h1"/></svg></div>
+    <button class="btn ghost" id="send" type="button">Send these steps to a friend</button>
+    <p class="ok" id="copied" hidden></p>
+  </section>
+
+  <footer>A ministry of the Rose Motorsports Foundation</footer>
+</main>
+<script>
+{
+const ADD='https://rchoop.github.io/SUJ/add/';
+let d='';for(let i=0;i<24;i++){const a=i/24*Math.PI*2,b=a+Math.PI/24*.55,c=a-Math.PI/24*.55,L=i%2?34.5:48;d+=`M${50+20*Math.cos(c)},${50+20*Math.sin(c)}L${50+L*Math.cos(a)},${50+L*Math.sin(a)}L${50+20*Math.cos(b)},${50+20*Math.sin(b)}Z`}
+document.getElementById('burst').setAttribute('d',d);
+const ua=navigator.userAgent, ios=/iPhone|iPad|iPod/.test(ua)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1), android=/Android/.test(ua);
+if(android){const a=document.getElementById('android');a.parentNode.insertBefore(a,document.getElementById('iphone'))}
+if(ios&&/CriOS|FxiOS|EdgiOS|FBAN|FBAV|Instagram|GSA/.test(ua))document.getElementById('notsafari').hidden=false;
+// Save the home page, not this help page, when someone adds it to their home screen.
+const home=new URL('../',location.href).href;document.getElementById('home').href=home;
+try{history.replaceState(null,'',new URL(home).pathname)}catch(e){}
+document.getElementById('send').addEventListener('click',async()=>{
+  const msg='Put Standing Up For Jesus on your phone in three taps:';
+  if(navigator.share){try{await navigator.share({title:'Standing Up For Jesus',text:msg,url:ADD});return}catch(e){if(e.name==='AbortError')return}}
+  const o=document.getElementById('copied');
+  try{await navigator.clipboard.writeText(msg+' '+ADD);o.textContent='Link copied. Paste it into a text.'}catch(e){o.textContent=ADD}
+  o.hidden=false;
+});
+}
+</script>
+</body>
+</html>
