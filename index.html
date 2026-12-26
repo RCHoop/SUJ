@@ -589,6 +589,33 @@ next.addEventListener('click',advance);
 w.addEventListener('keydown',e=>{if(e.key==='Escape')skip()});
 document.addEventListener('click',e=>{const a=e.target.closest('[data-replay]');if(a){e.preventDefault();open()}});
 if(force||draft||!deep)open();
+/* Coming back. A phone often keeps the page open in the background, so tapping the home-screen icon again brings the
+   page back without loading it, and the welcome above never runs. So when someone comes back after time away:
+   - on Home (after 20 seconds away), the welcome plays again;
+   - on another page, they keep their place, unless they were away more than 30 minutes; then they go Home and the welcome plays.
+   No replay when they come back from something the site itself opened (a form, the Text button, a share sheet, a link),
+   and never while the welcome is already showing. */
+let awayAt=0,leftAt=0;
+const markAway=()=>{if(!awayAt)awayAt=Date.now()};
+const onHome=()=>{const h=document.getElementById('home');return !h||h.classList.contains('on')};
+function cameBack(){
+  if(!awayAt)return;const away=Date.now()-awayAt,fromSite=leftAt&&awayAt-leftAt<120000;awayAt=0;leftAt=0;
+  if(fromSite)return;
+  if(!w.hidden||draft)return;
+  if(onHome()){if(away>=20000){toTop();open()}}
+  else if(away>=30*60000){if(window.SUJ&&window.SUJ.go)window.SUJ.go('home');toTop();open()}
+}
+document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='hidden')markAway();else cameBack()});
+addEventListener('pagehide',markAway);
+addEventListener('pageshow',e=>{if(e.persisted){if(!awayAt)awayAt=Date.now()-60000;cameBack()}});
+/* Things the site opens itself: links that leave the page, Text buttons, shares, forms in a new tab */
+document.addEventListener('click',e=>{
+  const a=e.target.closest('a[href]');
+  if(a){const h=a.getAttribute('href')||'';if(!h.startsWith('#')||a.target==='_blank')leftAt=Date.now()}
+  if(e.target.closest('button#share,button#send,[data-sharewk],[data-print],.gform button,.gform a'))leftAt=Date.now();
+},true);
+/* Typing in an embedded form, then switching apps, still counts as their own visit */
+addEventListener('blur',()=>{setTimeout(()=>{if(document.activeElement&&document.activeElement.tagName==='IFRAME')leftAt=Date.now()},0)});
 }
 </script>
 <nav aria-label="Site">
