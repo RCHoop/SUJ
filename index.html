@@ -591,7 +591,7 @@ document.addEventListener('click',e=>{const a=e.target.closest('[data-replay]');
 if(force||draft||!deep)open();
 /* Coming back. A phone often keeps the page open in the background, so tapping the home-screen icon again brings the
    page back without loading it, and the welcome above never runs. So when someone comes back after time away:
-   - on Home (after 20 seconds away), the welcome plays again;
+   - on Home (after a moment away, 2 seconds or more), the welcome plays again, so a tap on the icon always greets them;
    - on another page, they keep their place, unless they were away more than 30 minutes; then they go Home and the welcome plays.
    No replay when they come back from something the site itself opened (a form, the Text button, a share sheet, a link),
    and never while the welcome is already showing. */
@@ -602,12 +602,26 @@ function cameBack(){
   if(!awayAt)return;const away=Date.now()-awayAt,fromSite=leftAt&&awayAt-leftAt<120000;awayAt=0;leftAt=0;
   if(fromSite)return;
   if(!w.hidden||draft)return;
-  if(onHome()){if(away>=20000){toTop();open()}}
-  else if(away>=30*60000){if(window.SUJ&&window.SUJ.go)window.SUJ.go('home');toTop();open()}
+  if(onHome()){if(away>=2000){toTop();open();checkNew(away)}}
+  else if(away>=30*60000){if(window.SUJ&&window.SUJ.go)window.SUJ.go('home');toTop();open();checkNew(away)}
+}
+/* A phone can keep an older copy of the site open for a long time. While the welcome plays after a long time away, look
+   once for a newer copy and, if there is one, load it (the welcome starts again on the new copy). Only on the welcome,
+   where nobody is typing, only once for each new copy, and quietly does nothing if the check fails. */
+const BUILD='20261226230418';
+function checkNew(away){
+  if(away<60000||BUILD.startsWith('__')||!window.fetch)return;
+  fetch(location.pathname+'?fresh='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.text():'').then(t=>{
+    const m=/const BUILD='(\d+)'/.exec(t);if(!m||m[1]===BUILD||w.hidden)return;
+    try{if(sessionStorage.getItem('suj-build-tried')===m[1])return;sessionStorage.setItem('suj-build-tried',m[1])}catch(e){return}
+    location.reload();
+  }).catch(()=>{});
 }
 document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='hidden')markAway();else cameBack()});
 addEventListener('pagehide',markAway);
 addEventListener('pageshow',e=>{if(e.persisted){if(!awayAt)awayAt=Date.now()-60000;cameBack()}});
+/* Backup: some home-screen setups miss the visibility signal on return; focus then catches it (cameBack runs once) */
+addEventListener('focus',()=>{if(document.visibilityState!=='hidden')cameBack()});
 /* Things the site opens itself: links that leave the page, Text buttons, shares, forms in a new tab */
 document.addEventListener('click',e=>{
   const a=e.target.closest('a[href]');
