@@ -537,7 +537,9 @@ root.setAttribute('data-theme','light');
 let seen=false;try{seen=localStorage.getItem(KEY)==='seen'}catch(e){}
 let force=false;try{force=new URLSearchParams(location.search).has('welcome')}catch(e){}
 const draft=!!document.querySelector('.draft');
-const deep=location.hash&&location.hash!=='#home';
+/* #keep is the 'Save to your phone' screen. Icons saved before Dec 26 open with #keep on the end, so a fresh open there
+   is treated like the front address: welcome first, then Home. */
+const deep=location.hash&&location.hash!=='#home'&&location.hash!=='#keep';
 const reduce=()=>matchMedia('(prefers-reduced-motion: reduce)').matches;
 const remember=()=>{seen=true;try{localStorage.setItem(KEY,'seen')}catch(e){}};
 const toTop=()=>{document.body.scrollTop=0;window.scrollTo(0,0)};
@@ -2490,7 +2492,9 @@ const short=s=>s.length>34?s.slice(0,s.lastIndexOf(' ',31))+'…':s;
 let internal=false;
 function setAddress(id,replace){
   let ok=false;
-  try{history[replace?'replaceState':'pushState'](null,'','#'+id);ok=true}catch(e){}
+  /* On the 'Save to your phone' screen the address stays the plain front address, so the saved icon opens the welcome. */
+  const url=id==='keep'?location.pathname+location.search:'#'+id;
+  try{history[replace?'replaceState':'pushState'](null,'',url);ok=true}catch(e){}
   if(!ok){try{internal=true;location.hash=id}catch(e){internal=false}}
   try{dispatchEvent(new HashChangeEvent('hashchange'))}catch(e){try{dispatchEvent(new Event('hashchange'))}catch(_){}}
 }
