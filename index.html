@@ -22,6 +22,7 @@
 <meta name="twitter:title" content="Standing Up For Jesus">
 <meta name="twitter:description" content="Ambassadors for Jesus, salt and light at the kitchen table, at work, in church, on Main Street, in government and in the public square.">
 <meta name="twitter:image" content="https://standingupforjesus.com/link-preview.png">
+<meta name="suj-build" content="20261226233214">
 <title>Standing Up For Jesus</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -595,33 +596,43 @@ if(force||draft||!deep)open();
    - on another page, they keep their place, unless they were away more than 30 minutes; then they go Home and the welcome plays.
    No replay when they come back from something the site itself opened (a form, the Text button, a share sheet, a link),
    and never while the welcome is already showing. */
-let awayAt=0,leftAt=0;
-const markAway=()=>{if(!awayAt)awayAt=Date.now()};
+let lastSeen=Date.now(),hiddenAt=0,leftAt=0;
 const onHome=()=>{const h=document.getElementById('home');return !h||h.classList.contains('on')};
-function cameBack(){
-  if(!awayAt)return;const away=Date.now()-awayAt,fromSite=leftAt&&awayAt-leftAt<120000;awayAt=0;leftAt=0;
-  if(fromSite)return;
-  if(!w.hidden||draft)return;
-  if(onHome()){if(away>=2000){toTop();open();checkNew(away)}}
-  else if(away>=30*60000){if(window.SUJ&&window.SUJ.go)window.SUJ.go('home');toTop();open();checkNew(away)}
+/* iPhones don't reliably say when a page is hidden or shown again (WebKit bug 207256; Apple forum thread 123606), so the
+   page also keeps a heartbeat. A phone freezes a page it isn't showing, so a gap in the heartbeat means they were away,
+   even when no signal came. Signals and heartbeat feed the same check, and each return is handled once. */
+function returned(away){
+  const now=Date.now(),wentAt=now-away,fromSite=leftAt&&wentAt-leftAt<120000&&wentAt-leftAt>-5000;
+  lastSeen=now;hiddenAt=0;leftAt=0;
+  if(fromSite||draft)return;
+  if(!w.hidden){checkNew();return}
+  if(onHome()){if(away>=2000){toTop();open();checkNew()}}
+  else if(away>=30*60000){if(window.SUJ&&window.SUJ.go)window.SUJ.go('home');toTop();open();checkNew()}
 }
-/* A phone can keep an older copy of the site open for a long time. While the welcome plays after a long time away, look
-   once for a newer copy and, if there is one, load it (the welcome starts again on the new copy). Only on the welcome,
-   where nobody is typing, only once for each new copy, and quietly does nothing if the check fails. */
-const BUILD='20261226230418';
-function checkNew(away){
-  if(away<60000||BUILD.startsWith('__')||!window.fetch)return;
-  fetch(location.pathname+'?fresh='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.text():'').then(t=>{
-    const m=/const BUILD='(\d+)'/.exec(t);if(!m||m[1]===BUILD||w.hidden)return;
+function check(){
+  if(document.visibilityState==='hidden')return;
+  const now=Date.now(),away=Math.max(hiddenAt?now-hiddenAt:0,now-lastSeen);
+  if(away>=2000)returned(away);else{lastSeen=now;hiddenAt=0}
+}
+setInterval(()=>{if(document.visibilityState==='hidden')return;if(Date.now()-lastSeen>=3000)check();else lastSeen=Date.now()},500);
+document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='hidden'){if(!hiddenAt)hiddenAt=Date.now()}else check()});
+addEventListener('pagehide',()=>{if(!hiddenAt)hiddenAt=Date.now()});
+addEventListener('pageshow',e=>{if(e.persisted){if(!hiddenAt)hiddenAt=Date.now()-60000;check()}});
+addEventListener('focus',check);
+/* A phone can keep an older copy of the site open for a long time. While the welcome is showing (nobody is typing then),
+   look for a newer copy and, if there is one, open it fresh. Once per new copy, so it can't loop; does nothing if the
+   check fails. Runs when the site opens and on each return. */
+const BUILD='20261226233214';let checking=false;
+function checkNew(){
+  if(checking||BUILD.startsWith('__')||!window.fetch)return;checking=true;
+  fetch(location.pathname+'?fresh='+Date.now(),{cache:'no-store',headers:{Range:'bytes=0-3999'}}).then(r=>r.ok?r.text():'').then(t=>{
+    checking=false;const m=/"suj-build"\s+content="(\d+)"/.exec(t);if(!m||m[1]===BUILD||w.hidden)return;
     try{if(sessionStorage.getItem('suj-build-tried')===m[1])return;sessionStorage.setItem('suj-build-tried',m[1])}catch(e){return}
-    location.reload();
-  }).catch(()=>{});
+    location.replace(location.pathname+'?v='+m[1]);
+  }).catch(()=>{checking=false});
 }
-document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='hidden')markAway();else cameBack()});
-addEventListener('pagehide',markAway);
-addEventListener('pageshow',e=>{if(e.persisted){if(!awayAt)awayAt=Date.now()-60000;cameBack()}});
-/* Backup: some home-screen setups miss the visibility signal on return; focus then catches it (cameBack runs once) */
-addEventListener('focus',()=>{if(document.visibilityState!=='hidden')cameBack()});
+if(/[?&]v=\d+/.test(location.search)){try{history.replaceState(null,'',location.pathname+location.hash)}catch(e){}}
+if(!w.hidden)setTimeout(checkNew,1500);
 /* Things the site opens itself: links that leave the page, Text buttons, shares, forms in a new tab */
 document.addEventListener('click',e=>{
   const a=e.target.closest('a[href]');
