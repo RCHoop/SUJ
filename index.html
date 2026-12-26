@@ -276,8 +276,9 @@ footer .fcopy{margin-top:18px;padding-top:12px;border-top:1px solid rgba(255,255
 footer .fcopy p{font-size:12px;line-height:1.45;margin:0 0 6px;opacity:.8}
 .nowrap{white-space:nowrap}
 @keyframes on{from{opacity:0}to{opacity:1}}
-.win{opacity:0;animation:on .5s ease forwards}
-@media(prefers-reduced-motion:reduce){.win{animation:none;opacity:1}html{scroll-behavior:auto}}
+.win{opacity:0}
+#scene.lit .win{animation:on .5s ease forwards}
+@media(prefers-reduced-motion:reduce){.win,#scene.lit .win{animation:none;opacity:1}html{scroll-behavior:auto}}
 @media(max-width:900px){.arenas{grid-template-columns:repeat(2,minmax(0,1fr))}.group{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:700px){.hero .top,.two,.gov,.give{grid-template-columns:minmax(0,1fr)}.list{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:480px){.arenas,.arenas.a2,.group{grid-template-columns:minmax(0,1fr)}.roles{grid-template-columns:repeat(2,minmax(0,1fr))}.photo{grid-template-columns:90px minmax(0,1fr)}.photo img{width:90px;height:120px}}
@@ -525,8 +526,10 @@ html.arrive .hero .top{animation:warrive .9s ease both}
 </div>
 <script>
 {
-/* Welcome. Shown once on a first visit; returning visitors go straight in. On the private draft (gold banner) it shows every time, for review.
+/* Welcome. Shown every time someone opens the site at its front address (Rob, Dec 26). Moving between pages inside the site never replays it.
    "See the welcome again" in the footer, or ?welcome, shows it again. Links to a section (#...) go straight in. */
+/* The town's windows light up one by one: after the welcome, and each time someone comes back to Home. */
+window.sujLight=()=>{const sc=document.getElementById('scene');if(!sc)return;sc.classList.remove('lit');void sc.getBoundingClientRect();requestAnimationFrame(()=>requestAnimationFrame(()=>sc.classList.add('lit')))};
 const KEY='suj-welcome-v1',root=document.documentElement,w=document.getElementById('welcome');
 const lines=[...w.querySelectorAll('#wCap p')],next=document.getElementById('wNext');
 root.setAttribute('data-theme','light');
@@ -559,7 +562,7 @@ function open(){
   try{w.focus({preventScroll:true})}catch(e){}
   timers.push(setTimeout(()=>show(0),reduce()?600:START));
 }
-function done(){timers.forEach(clearTimeout);timers=[];clearTimeout(tick);w.hidden=true;w.classList.remove('going','gone');root.classList.remove('welcoming')}
+function done(){timers.forEach(clearTimeout);timers=[];clearTimeout(tick);w.hidden=true;w.classList.remove('going','gone');root.classList.remove('welcoming');window.sujLight&&window.sujLight()}
 function skip(){remember();goHome();toTop();done()}
 function enter(){
   if(w.classList.contains('going'))return;
@@ -582,7 +585,7 @@ document.getElementById('wCap').addEventListener('click',advance);
 next.addEventListener('click',advance);
 w.addEventListener('keydown',e=>{if(e.key==='Escape')skip()});
 document.addEventListener('click',e=>{const a=e.target.closest('[data-replay]');if(a){e.preventDefault();open()}});
-if(force||draft||(!seen&&!deep))open();
+if(force||draft||!deep)open();
 }
 </script>
 <nav aria-label="Site">
@@ -2357,6 +2360,7 @@ ${rays(620,150,62,150,32,'#d9a441')}
 <path d="M0,370 C180,340 300,300 460,312 C560,296 680,292 820,314 C960,330 1080,350 1200,360 L1200,420 L0,420Z" fill="#1d2f57" opacity=".7"/>
 ${town}${church}${wins}
 <path d="M0,420 L0,388 C200,360 380,330 520,334 C620,330 720,330 860,340 C1000,352 1120,372 1200,384 L1200,420Z" fill="url(#hill)"/>`;
+if(!document.documentElement.classList.contains('welcoming')&&window.sujLight)window.sujLight();
 
 const P=[["I am persuaded; to honor God with my life, with all my heart, mind, soul and body.","1 Corinthians 6:19-20"],["I am persuaded; I will endure, persevere, and complete my course, and receive the reward the Lord will present.","2 Timothy 2:3,8"],["I am persuaded; God has made complete provision for my life in time and eternity. In Christ I have everything I need to overcome.","2 Corinthians 2:14"]];
 const day=Math.floor((Date.now()-new Date(new Date().getFullYear(),0,0))/864e5),p=P[day%3];
@@ -2434,7 +2438,7 @@ function toTop(){document.body.scrollTop=0;window.scrollTo(0,0)}
 let view='home',target='home';
 function current(t){const n=(t==='start'||t==='letter')?'home':t;links.forEach(a=>{if(a.dataset.go===n)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')})}
 function landing(t){const mine=parts.filter(p=>p.dataset.tab===t);const land=hasMenu(t)?mine.filter(p=>p.hasAttribute('data-landing')):mine;
-  parts.forEach(p=>p.classList.toggle('on',land.includes(p)));current(t);view=t}
+  const was=view;parts.forEach(p=>p.classList.toggle('on',land.includes(p)));current(t);view=t;if(t==='home'&&was!=='home'&&window.sujLight)window.sujLight()}
 function screen(sec){parts.forEach(p=>p.classList.toggle('on',p===sec));current(sec.dataset.tab);view=sec.id}
 const viewTitle=v=>VIEWNAMES[v]||titleOf(document.getElementById(v))||'Home';
 function route(id,keepY){
