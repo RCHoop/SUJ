@@ -80,7 +80,7 @@ nav a:hover,nav a:focus-visible{background:#ffffff1f}
 .warteaser{margin-top:18px;background:var(--card);border:1px solid var(--line);border-left:5px solid var(--gold);border-radius:14px;padding:16px 20px}
 .warteaser h3{font-size:clamp(22px,2.6vw,26px);color:light-dark(var(--navy),#fff);margin-bottom:4px}
 .warteaser .btn.main{margin-top:6px}
-#warcall .quote small{display:block;font-family:"Source Sans 3",system-ui,sans-serif;font-size:15px;color:var(--soft);margin-top:6px}
+#warcall .quote small,#heroes .quote small{display:block;font-family:"Source Sans 3",system-ui,sans-serif;font-size:15px;color:var(--soft);margin-top:6px}
 .nondenom .ndverse{font-family:Tinos,"Liberation Serif",serif;font-style:italic;color:var(--soft)}
 /* In two-column sections (.in.two, .in.give) the logo mark and the buttons added under the text take the full width, so the section's own two columns stay side by side. */
 .in>.smark,.in>.secnav,.in>.wherenext,.in>.nextsec{grid-column:1/-1}
@@ -187,6 +187,7 @@ html.smopen,html.smopen body{overflow:hidden!important}
 .proc .ref{color:#c9d1e6;font-size:15px;white-space:nowrap}
 .roles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:14px 0}
 .roles span{background:var(--tag);border-radius:10px;padding:12px;text-align:center;font-weight:700;font-family:Tinos,serif;font-size:19px}
+.heroes{list-style:none;padding:0;margin:18px 0}.heroes li{padding:12px 0;border-bottom:1px solid var(--line);line-height:1.55}.heroes li:last-child{border-bottom:0}.heroes .hcref{display:block;font-size:14px;color:var(--soft);margin-top:2px}
 .fitbox{background:var(--tag);border-left:5px solid #d9a441;border-radius:12px;padding:16px 18px;margin:16px 0}.fitbox h3{margin:0 0 8px}.fitbox p{margin:.5em 0}.fitbox .fitverse{font-family:Tinos,serif;font-size:19px;line-height:1.45;margin-top:12px}.fitbox .fitverse small{display:block;font-family:inherit;font-size:14px;opacity:.8;margin-top:4px}
 form{display:grid;gap:12px;margin-top:12px}
 label{font-weight:600;display:grid;gap:4px}
@@ -862,6 +863,26 @@ if(force||draft||(!seen&&!deep))open();
   </div></div>
 </section>
 
+<section class="band" id="heroes" data-tab="message">
+  <div class="in"><div style="max-width:46em">
+    <h2>Ordinary people, a mighty God</h2>
+    <p class="big">Gideon felt too small. Moses felt he couldn't speak. God used them anyway. These people stepped up and stepped out, and God did the rest.</p>
+    <ul class="heroes">
+      <li><b>Moses</b> said he was slow of speech. God used him to lead Israel out of Egypt. <span class="hcref">Exodus 4:10; 14</span></li>
+      <li><b>Ruth</b> was a widow in a foreign land who stayed faithful. She became part of the family line of Jesus. <span class="hcref">Ruth 1:16; Matthew 1:5</span></li>
+      <li><b>Gideon</b> called himself the least in his family. With 300 men, God set Israel free. <span class="hcref">Judges 6:15; 7</span></li>
+      <li><b>David</b> was the youngest son, out with the sheep. In God's name he faced Goliath. <span class="hcref">1 Samuel 16:11; 17:45</span></li>
+      <li><b>Elijah</b> stood alone on Mount Carmel, and the people turned back to God. <span class="hcref">1 Kings 18</span></li>
+      <li><b>Esther</b> was queen when an order went out to destroy all the Jews in the kingdom. She risked her life to go before the king uninvited, and her people were saved. "Yet who knows whether you have come to the kingdom for such a time as this?" <span class="hcref">Esther 3:13; 4:14-16; 8 (NKJV)</span></li>
+      <li><b>Mary</b> said yes to God and gave birth to our Savior. <span class="hcref">Luke 1:38; 2:7</span></li>
+      <li><b>Peter</b> denied Jesus three times. Forgiven, he preached, and about 3,000 believed. <span class="hcref">Luke 22:61; Acts 2:41</span></li>
+      <li><b>Paul</b> hunted down believers. Jesus stopped him and sent him to the nations. <span class="hcref">Acts 9:1-15</span></li>
+    </ul>
+    <div class="quote">"... God has chosen the weak things of the world to put to shame the things which are mighty."<small>1 Corinthians 1:27 (NKJV)</small></div>
+    <p class="big">The same God is calling you. To God be the glory.</p>
+  </div></div>
+</section>
+
 <section class="band" id="enemy" data-tab="message">
   <div class="in">
     <div class="gov">
@@ -949,6 +970,7 @@ if(force||draft||(!seen&&!deep))open();
         <p>Jesus has asked us to be His representatives. That is what an ambassador is. He is our King, and He will lead each of us to where we fit in His Father's plan. We don't go in our own strength. His power and His direction guide us.</p>
         <p>Our part is simple: follow Him, obey Him, and praise Him for the opportunity.</p>
         <p class="fitverse">"In all your ways acknowledge Him, and He shall direct your paths."<small>Proverbs 3:6 (NKJV)</small></p>
+        <p><a href="#heroes">See who God has used</a></p>
       </div>
       <p><b>Start a Local Warrior Band.</b> Gather two or three friends, pray together, pick one meeting or one neighbor to stand up for, and share what God does.</p>
       <div class="card">
