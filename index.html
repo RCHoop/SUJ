@@ -22,7 +22,7 @@
 <meta name="twitter:title" content="Standing Up For Jesus">
 <meta name="twitter:description" content="Ambassadors for Jesus, salt and light at the kitchen table, at work, in church, on Main Street, in government and in the public square.">
 <meta name="twitter:image" content="https://standingupforjesus.com/link-preview.png">
-<meta name="suj-build" content="20261227011126">
+<meta name="suj-build" content="20261228003600">
 <title>Standing Up For Jesus</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -644,7 +644,7 @@ addEventListener('focus',check);
 /* A phone can keep an older copy of the site open for a long time. While the welcome is showing (nobody is typing then),
    look for a newer copy and, if there is one, open it fresh. Once per new copy, so it can't loop; does nothing if the
    check fails. Runs when the site opens and on each return. */
-const BUILD='20261227011126';let checking=false;
+const BUILD='20261228003600';let checking=false;
 function checkNew(){
   if(checking||BUILD.startsWith('__')||!window.fetch)return;checking=true;
   fetch(location.pathname+'?fresh='+Date.now(),{cache:'no-store',headers:{Range:'bytes=0-3999'}}).then(r=>r.ok?r.text():'').then(t=>{
@@ -2037,6 +2037,29 @@ addEventListener('blur',()=>{setTimeout(()=>{if(document.activeElement&&document
   </div>
 </section>
 
+<section class="band" id="families" data-tab="sharing">
+  <div class="in">
+    <span id="kitchen" aria-hidden="true"></span>
+    <h2>Kitchen Table column</h2>
+    <p class="big" style="max-width:40em">Faith starts at home. Janice Gould serves in Children's Ministry and writes a piece like this every week. What she writes is highly valuable for parents, grandparents and every Warrior who works with children.</p>
+    <p style="max-width:40em">The Kitchen Table is one of the <a href="#stand">places we stand up for Jesus</a>. For more on living it out at home, see <a href="#week-3">Week 3 of the training</a>.</p>
+    <div id="ktNow"></div>
+    <details class="ktearlier" id="ktEarlier" hidden><summary>Earlier ones</summary><ul id="ktList"></ul></details>
+<script type="application/json" id="kt-data">[
+{
+"id": "kt-2026-12-13",
+"date": "2026-12-13",
+"title": "Simeon’s Promise: The Light of the World",
+"author": "Janice Gould",
+"scripture": "Luke 2:29-32; John 8:12; 1 John 1:7",
+"body": "Hello, families and friends,\nGetting the Christmas gifts we’ve been asking and waiting for can be pretty exciting! I bet Simeon never would have thought that his one and only desire before he died would be the talk of churches around the world for centuries to come. But here we are. This week, let’s look at Simeon’s promise from God to see the Messiah before he died, and how it was fulfilled when he met Jesus in the temple as a baby. Simeon said that Jesus is “a light for revelation to the Gentiles, and the glory of your people Israel” (Luke 2:32, NIV). He knew that this baby was the most special baby ever born because of what His life would mean for all people everywhere. He would be the light of truth into the world’s darkness. That is the news that matters most, and the news we want our children to carry with them this week.\n\n## This Week’s Message\n\nJesus is a big deal regardless of His size. From the beginning of His incarnation as an infant, He lit up the world and people’s faces. His coming fulfilled prophecy and the dear promise to an old prophet, all while bringing the light of truth into the world’s darkness.\n\n## Scripture\n\nLuke 2:29-32; John 8:12; 1 John 1:7\n\n## Tell the Story\n\nTell your children the story of Simeon in your own words, or read Luke 2:22-35 together. The short version at the top will help you. The kitchen table, the car or bedtime all work well.\n\nThen talk about it:\n“What was the story about?”\n“What did God promise Simeon?”\n“How did God keep His promise?”\n“What did you learn from the story?”\n\n## Hanging Out\n\nMake this week’s lesson real:\nChoose a family Bible verse that you can then put on a light board or a message board lined with Christmas lights. Encourage everyone to learn it to keep the light of God’s truth shining brightly in your home.\n\n## At Dinner\n\nHere are some great discussion starters:\nWhy does the truth help us so much?\nIn what ways can we be more like Jesus this week to shine His light of truth to others?\nHow can you be more like Jesus here at home?\n\n## At Bedtime\n\nLearn this verse together, and ask your child if they can say it:\n\n> For God, who said, “Let light shine out of darkness,” made his light shine in our hearts to give us the light of the knowledge of God’s glory displayed in the face of Christ. 2 Corinthians 4:6 (NIV)\n\n## Parent Time\n\nWhat you need to know:\nTruth is objective, not relative, as our culture would suggest. We live in a post-truth world where people want to write their own truth and reality, even when it clashes with almost everyone else’s. This is a torrent that will flood society and bombard us and our children. Knowing the truth by knowing God’s Word will always be the best defense for you and your family. Set aside regular time to read the Bible together and be sure to read it yourself. These two pieces of wisdom will help establish a deep trust in God’s Word in your kiddos. They’ll tend to lean on it as they grow.\n\nMay the Lord bless you as you study His Word together!",
+"intro_title": "The Bible story",
+"intro": "When Jesus was about six weeks old, Mary and Joseph brought Him to the temple in Jerusalem to present Him to the Lord. A man named Simeon lived in the city. He was righteous and devout, and the Holy Spirit had promised him that he would not die before he saw the Messiah.\n\nThat day the Spirit led him to the temple. Simeon took the baby in his arms and praised God, because his own eyes had now seen the Savior. You can read it in Luke 2:22-35."
+}
+]</script>
+  </div>
+</section>
+
 <section class="band" id="connect" data-tab="sharing">
   <div class="in two">
     <div>
@@ -2452,22 +2475,22 @@ const when=d=>{const x=new Date(d+'T12:00:00');return isNaN(x)?d:x.toLocaleDateS
 const body=t=>t.split('\n').map(l=>l.trim()).filter(Boolean).map(l=>l.startsWith('## ')?`<h4>${esc(l.slice(3))}</h4>`:l.startsWith('> ')?`<blockquote>${esc(l.slice(2))}</blockquote>`:`<p>${esc(l)}</p>`).join('');
 const show=i=>{const k=K[i];if(!k)return;box.innerHTML=(k.intro?`<aside class="ktintro"><h4>${esc(k.intro_title||'The Bible story')}</h4>${k.intro.split(/\n\s*\n/).map(x=>`<p>${esc(x.trim())}</p>`).join('')}</aside>`:'')+`<article class="ktpiece" id="${esc(k.id)}"><h3>${esc(k.title)}</h3><p class="ktby">By ${esc(k.author)} · ${when(k.date)}</p><div class="ktbody">${body(k.body)}</div></article>`;
   const L=document.getElementById('ktList'),E=document.getElementById('ktEarlier');
-  if(K.length>1){E.hidden=false;L.innerHTML=K.map((k,j)=>j===i?'':`<li><a href="#kitchen" data-kt="${j}">${esc(k.title)}</a> · ${when(k.date)}</li>`).join('');
+  if(K.length>1){E.hidden=false;L.innerHTML=K.map((k,j)=>j===i?'':`<li><a href="#families" data-kt="${j}">${esc(k.title)}</a> · ${when(k.date)}</li>`).join('');
     E.querySelector('summary').textContent=i===0?'Earlier ones':'Other weeks'}};
 document.addEventListener('click',e=>{const a=e.target.closest('[data-kt]');if(!a)return;e.preventDefault();show(+a.dataset.kt);box.scrollIntoView({block:'start'})});
 if(K.length)show(0);else box.innerHTML='<p class="storyempty">The first column is coming soon.</p>';})();
 /* Home "New on the site": newest Kitchen Table piece and newest Pastors' Corner message.
    A pastor's message is an <article class="pastormsg" data-title="..." data-by="Pastor ..., Church"> inside #pastorList, newest first. */
 (()=>{const box=document.getElementById('newCards');if(!box)return;const esc=t=>String(t).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');const cards=[];
-let K=[];const kd=document.getElementById('kt-data');if(kd&&document.getElementById('kitchen')){try{K=JSON.parse(kd.textContent)}catch(e){}}
-if(K.length)cards.push(`<div class="newcard"><span class="kind">From the Kitchen Table</span><b>${esc(K[0].title)}</b><small>By ${esc(K[0].author)}, for parents, grandparents and everyone who serves children</small><a class="btn main" href="#kitchen">Read the column &#8250;</a></div>`);
+let K=[];const kd=document.getElementById('kt-data');if(kd&&document.getElementById('families')){try{K=JSON.parse(kd.textContent)}catch(e){}}
+if(K.length)cards.push(`<div class="newcard"><span class="kind">From the Kitchen Table</span><b>${esc(K[0].title)}</b><small>By ${esc(K[0].author)}, for parents, grandparents and everyone who serves children</small><a class="btn main" href="#families">Read the column &#8250;</a></div>`);
 if(document.getElementById('pastors')){const pm=document.querySelector('#pastorList .pastormsg');
   cards.push(pm?`<div class="newcard"><span class="kind">Pastors' Corner</span><b>${esc(pm.dataset.title||'A message from a pastor')}</b><small>${esc(pm.dataset.by||'')}</small><a class="btn main" href="#pastors">Read the message &#8250;</a></div>`
     :`<div class="newcard"><span class="kind">Pastors' Corner</span><b>Pastors from many churches, one Lord</b><small>Our first guest pastor's message is coming soon.</small><a class="btn main" href="#pastors">Visit Pastors' Corner &#8250;</a></div>`)}
 if(cards.length)box.innerHTML=cards.join('');else document.getElementById('newSite').hidden=true;})();
 const ic={church:'<rect x="14" y="30" width="36" height="24"/><path d="M10 31L32 16L54 31z"/><rect x="29" y="4" width="6" height="14"/><rect x="25" y="8" width="14" height="4"/><rect x="27" y="40" width="10" height="14" rx="5" fill="#fbf1dc"/>',square:'<rect x="22" y="30" width="20" height="22"/><rect x="16" y="52" width="32" height="5"/><path d="M18 30h28l-3-6H21z"/><rect x="30" y="10" width="4" height="14"/><circle cx="32" cy="9" r="5"/>',table:'<rect x="8" y="22" width="48" height="6" rx="2"/><rect x="12" y="28" width="5" height="22"/><rect x="47" y="28" width="5" height="22"/><path d="M24 22v-8h16v8" fill="none" stroke-width="3"/>',work:'<rect x="8" y="20" width="48" height="32" rx="4"/><path d="M24 20v-7h16v7" fill="none" stroke-width="3"/><rect x="8" y="32" width="48" height="4" fill="#fbf1dc"/>',main:'<path d="M6 26l6-14h40l6 14z"/><rect x="10" y="26" width="44" height="26"/><rect x="18" y="34" width="10" height="18" fill="#fbf1dc"/><rect x="34" y="32" width="14" height="10" fill="#fbf1dc"/>',gov:'<path d="M32 6l24 12H8z"/><rect x="10" y="20" width="44" height="4"/><rect x="13" y="26" width="5" height="20"/><rect x="23" y="26" width="5" height="20"/><rect x="36" y="26" width="5" height="20"/><rect x="46" y="26" width="5" height="20"/><rect x="8" y="48" width="48" height="6"/>'};
 const card=a=>`<div class="ar"><svg viewBox="0 0 64 64" aria-hidden="true" fill="#d9a441" stroke="#d9a441">${ic[a[0]]}</svg><h3>${a[1]}</h3><p>${a[2]}</p><ul>${a[3].map(x=>`<li>${x}</li>`).join('')}</ul>${a[4]?`<p><a href="${a[4][0]}">${a[4][1]}</a></p>`:''}</div>`;
-const PRIV=[["table","The Kitchen Table","Our families and the next generation.",["Pray together at meals","Talk about faith with your children and grandchildren","Open your home to a neighbor"]],["work","The Work Place","Where we spend most of our week.",["Be known for honest work","Speak of Jesus with grace when asked","Pray for coworkers by name"]]];
+const PRIV=[["table","The Kitchen Table","Our families and the next generation.",["Pray together at meals","Talk about faith with your children and grandchildren","Open your home to a neighbor"],["#families","Read the Kitchen Table column"]],["work","The Work Place","Where we spend most of our week.",["Be known for honest work","Speak of Jesus with grace when asked","Pray for coworkers by name"]]];
 const PUB=[["church","The Church","The whole body of believers, with Christ as its head.",["Serve in your local church","Pray for your pastor and leaders","Stand with believers beyond your own denomination"],["#church","Bring it to your church"]],["main","Main Street","Our neighbors, clubs and businesses.",["Invite one person to church","Bring the message to your club","Serve where your town has need"]],["gov","Government at all levels","Holding leaders to the issues, and praying for them.",["Learn the issues before your officials","Write to officials and staff","Pray for leaders every week"],["#government","Issues and prayer"]],["square","The Public Square","School boards, planning and zoning, the American Legion, garden clubs and every public meeting.",["Speak at public meetings","Stand for Biblical values, with love","Bring others to stand with you"],["#square","How to speak at a meeting"]]];
 document.getElementById('arPriv').innerHTML=PRIV.map(card).join('');
 document.getElementById('arPub').innerHTML=PUB.map(card).join('');
