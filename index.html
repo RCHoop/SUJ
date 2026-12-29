@@ -22,7 +22,7 @@
 <meta name="twitter:title" content="Standing Up For Jesus">
 <meta name="twitter:description" content="Ambassadors for Jesus, salt and light at the kitchen table, at work, in church, on Main Street, in government and in the public square.">
 <meta name="twitter:image" content="https://standingupforjesus.com/link-preview.png">
-<meta name="suj-build" content="20261228003600">
+<meta name="suj-build" content="20261229125517">
 <title>Standing Up For Jesus</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -244,6 +244,47 @@ input{font:inherit;font-size:16px;padding:12px;border-radius:10px;border:1.5px s
 .ktearlier summary{cursor:pointer;font-weight:700;font-size:18px}
 .ktearlier ul{padding-left:1.2em}
 .ktearlier li{margin:.35em 0}
+.dvday{max-width:44em;margin-top:18px}
+.dvday .dvwhen{margin:0;color:var(--soft);font-size:15px;font-weight:700;letter-spacing:.04em;text-transform:uppercase}
+.dvday .dvquote{margin:12px 0 18px}
+.dvday .dvbook{margin:16px 0 2px;color:var(--soft);font-size:16px;font-style:italic}
+.dvday h3{font-family:Tinos,"Liberation Serif",serif;font-size:clamp(24px,3vw,30px);line-height:1.15;margin:0 0 2px;color:light-dark(var(--navy),var(--gold2))}
+.dvday .dvnum{margin:0 0 12px;color:var(--soft);font-size:16px}
+.dvday .dvverse{font-style:italic;margin:10px 0 14px}
+.dvday p{margin:.5em 0}
+.dvday sup{font-size:.7em;line-height:0}
+.dvnotes{font-size:15px;color:var(--soft);margin-top:10px}
+.dvnotes p{margin:.15em 0}
+.dvread{margin-top:16px;padding:12px 16px;border:1px solid var(--line);border-radius:12px;background:var(--card)}
+.dvread b{display:block;margin-bottom:4px}
+.dvread a{margin-right:14px;white-space:nowrap}
+.dvcredit{max-width:44em;margin-top:18px;font-size:16px;background:var(--tag);border-left:5px solid var(--gold);border-radius:10px;padding:12px 16px}
+.dvearlier{max-width:44em;margin-top:24px}
+.dvearlier summary{cursor:pointer;font-weight:700;font-size:18px}
+.dvearlier ul{list-style:none;padding:0;margin:8px 0}
+.dvearlier li{display:flex;gap:12px;padding:6px 0;border-bottom:1px solid var(--line)}
+.dvearlier li span{flex:none;width:5.5em;color:var(--soft)}
+.posts{margin-top:10px}
+.post{max-width:44em}
+.post .pdate{margin:0 0 12px;color:var(--soft);font-size:16px}
+.post .poem{font-family:Tinos,"Liberation Serif",serif;font-size:19px;line-height:1.55;margin:16px 0;padding:6px 0 6px 18px;border-left:4px solid var(--gold)}
+.post .poem p{margin:0 0 12px}
+.msgs{margin-top:6px}
+.msg{max-width:44em;margin:0 0 34px}
+.msg h3{margin-bottom:4px}
+.msg .msub{margin:0 0 12px;color:var(--soft);font-style:italic}
+.msg .msum{font-size:1.12em;line-height:1.6;margin:0 0 16px}
+.msg .msgopen{white-space:normal;text-align:center}
+.msgfull{margin-top:18px;padding-top:6px;border-top:2px solid var(--gold)}
+.msgfull h4{font-size:1.2em;margin:26px 0 8px}
+.msgfull ul{padding-left:20px}
+.msgfull li{margin-bottom:8px}
+.msgfull hr{border:0;border-top:1px solid var(--line);margin:26px 0 12px}
+.msgfull .mcredit{font-size:13px;color:var(--soft)}
+.msgfull .msgclose{margin-top:18px;color:inherit;border:1px solid var(--line)}
+.post .poem cite{display:block;font-style:normal;font-family:"Source Sans 3",system-ui,sans-serif;font-size:15px;color:var(--soft)}
+.postearlier{max-width:44em;margin-top:24px}
+.postearlier summary{cursor:pointer;font-weight:700;font-size:18px}
 .pmsg{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px 18px;margin:0 0 14px;max-width:40em}
 .pmsg .phead{display:flex;gap:14px;align-items:center;margin-bottom:10px}
 .pmsg .phead img{width:72px;height:72px;border-radius:50%;object-fit:cover;flex:none}
@@ -644,7 +685,7 @@ addEventListener('focus',check);
 /* A phone can keep an older copy of the site open for a long time. While the welcome is showing (nobody is typing then),
    look for a newer copy and, if there is one, open it fresh. Once per new copy, so it can't loop; does nothing if the
    check fails. Runs when the site opens and on each return. */
-const BUILD='20261228003600';let checking=false;
+const BUILD='20261229125517';let checking=false;
 function checkNew(){
   if(checking||BUILD.startsWith('__')||!window.fetch)return;checking=true;
   fetch(location.pathname+'?fresh='+Date.now(),{cache:'no-store',headers:{Range:'bytes=0-3999'}}).then(r=>r.ok?r.text():'').then(t=>{
@@ -835,6 +876,86 @@ addEventListener('blur',()=>{setTimeout(()=>{if(document.activeElement&&document
         <p><a href="#enemy" style="color:var(--gold2)">Next: Know the real enemy</a></p>
         <p><a href="#training" style="color:var(--gold2)">Take the training, one step a week</a></p>
       </div>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="msg" data-tab="message">
+  <div class="in">
+    <h2>Messages to read</h2>
+    <p class="msgintro">Start with the short version. When you have a few minutes, read the whole story.</p>
+    <div class="msgs" id="msgList2">
+      <article class="msg" id="msg-new-mind-new-direction" data-title="New Mind, New Direction" data-date="2026-12-29">
+        <h3>New Mind, New Direction</h3>
+        <p class="msub">A message for <span class="sujname">Standing Up For Jesus</span></p>
+        <p class="msum">For a lot of us, the word “repent” lands like a pointed finger. But Jesus put it right beside the good news. In Hebrew it means turn around and come home. In Greek it means a new way to think. Put the two together and you hear an invitation. And one young man, on the long road home, found his father running to meet him.</p>
+        <button class="btn main msgopen" type="button" aria-expanded="false" aria-controls="msg-new-mind-new-direction-full">Read the Whole Story &#8250;</button>
+        <div class="msgfull" id="msg-new-mind-new-direction-full" hidden>
+          <h4>A word we would rather not hear</h4>
+          <p>Repent.</p>
+          <p>What happens inside you when you hear that word?</p>
+          <p>For a lot of us, it lands like a pointed finger. We picture an angry man on a street corner with a sign. We feel scolded before he says another word.</p>
+          <p>Now listen to how Jesus used it. Mark records it at the very start of His ministry:</p>
+          <blockquote>“The time is fulfilled, and the kingdom of God is at hand. Repent, and believe in the gospel.” (Mark 1:15, NKJV)</blockquote>
+          <p>Gospel means good news. Jesus put the word repent right beside the good news. He wasn’t pushing people away. The King had come near, and He was inviting them in.</p>
+          <p>So what was He asking them to do? The Bible gives us two pictures. One comes to us from the Hebrew, and one from the Greek. Put them side by side and you can see the whole invitation.</p>
+          <h4>The Hebrew picture: turn around and come home</h4>
+          <p>In the Old Testament, the great word for repentance is shuv (shoov). It means to turn back, to return. It appears more than a thousand times, and often it is just an everyday word for someone turning around on a road.</p>
+          <p>The prophets took that everyday word and made it God’s plea to His people:</p>
+          <blockquote>“So rend your heart, and not your garments; return to the LORD your God, for He is gracious and merciful, slow to anger, and of great kindness…” (Joel 2:13, NKJV)</blockquote>
+          <p>Did you catch the reason He gives? Come home, because of who I am. Gracious. Merciful. Slow to anger.</p>
+          <p>Now here is something wonderful. That same word is hiding in Psalm 23. When David says, “He restores my soul,” the word for “restores” is a form of shuv (Psalm 23:3, NKJV). The Shepherd turns my soul around and brings me back.</p>
+          <p>A lost sheep doesn’t find its own way home. In Luke 15 the shepherd goes out after the one that is lost, and Jesus tells us, “When he has found it, he lays it on his shoulders, rejoicing” (Luke 15:5, NKJV).</p>
+          <p>So God calls us to turn, and He is already out on the hillside looking for us. That’s a new direction.</p>
+          <h4>The Greek picture: a new way to think</h4>
+          <p>When we open the New Testament, the word is metanoia (meh-TAH-noy-ah). It is built from two smaller words: meta (meh-TAH), which here carries the idea of change, and nous (nooce), the mind.</p>
+          <p>A changed mind. A new way to think.</p>
+          <p>This goes much deeper than changing your mind about lunch. It means seeing everything differently: God, yourself, your sin, and the person across the table from you.</p>
+          <p>Paul uses that same word for the mind, nous (nooce), in Romans 12:</p>
+          <blockquote>“And do not be conformed to this world, but be transformed by the renewing of your mind, that you may prove what is that good and acceptable and perfect will of God.” (Romans 12:2, NKJV)</blockquote>
+          <p>Notice he says “be transformed.” God does this work in us, and we give Him room to do it, day after day. When our thinking is centered on Him, what we do begins to follow. That’s a new mind.</p>
+          <h4>One repentance, seen from two sides</h4>
+          <p>Is that one message in the Old Testament and a different one in the New? No. Listen to Isaiah, centuries before Paul was born:</p>
+          <blockquote>“Let the wicked forsake his way, and the unrighteous man his thoughts; let him return to the LORD, and He will have mercy on him; and to our God, for He will abundantly pardon.” (Isaiah 55:7, NKJV)</blockquote>
+          <p>His way and his thoughts. New direction and new mind, in one verse. And the word “return” is shuv (shoov).</p>
+          <p>Then Paul stands in chains before King Agrippa and sums up what he has preached everywhere he has gone:</p>
+          <blockquote>“…that they should repent, turn to God, and do works befitting repentance.” (Acts 26:20, NKJV)</blockquote>
+          <p>Repent: the new mind. Turn to God: the new direction. Paul’s word for “turn” is epistrepho (eh-pee-STREF-oh), the word the Greek Old Testament uses again and again for shuv. Then comes a life that shows it.</p>
+          <p>Change your thinking and never move, and you are still in the far country. Change your direction with the same old thinking, and before long you will drift back. God wants to give us both.</p>
+          <h4>The son who came to himself</h4>
+          <p>Jesus shows us what this looks like. A young man takes his inheritance, wastes it all, and ends up hungry in a pigpen. Then comes the turning point:</p>
+          <blockquote>“But when he came to himself, he said, ‘How many of my father’s hired servants have bread enough and to spare, and I perish with hunger!’” (Luke 15:17, NKJV)</blockquote>
+          <p>He came to himself. There is the new mind. He remembers what his father is like.</p>
+          <p>“And he arose and came to his father.” There is the new direction.</p>
+          <p>But look who else is moving:</p>
+          <blockquote>“But when he was still a great way off, his father saw him and had compassion, and ran and fell on his neck and kissed him.” (Luke 15:20, NKJV)</blockquote>
+          <p>The son was walking. The father ran! That is the heart of God toward everyone who turns around. And Jesus, who told this story, went all the way to the cross to open the road home.</p>
+          <h4>I have walked this road</h4>
+          <p>I know something about the far country. There was a day when I was carrying such a load of guilt that I was drowning in it. I had hurt myself, and I had hurt everybody around me. In the middle of the week I drove over to the church and poured it all out to my pastor, with my tears dripping on his desk.</p>
+          <p>He listened. Then he threw me the saving rope of Jesus. In confession and in prayer, Jesus sealed the deal, and I turned.</p>
+          <p>Before that day, I “had to” go to church. After it, I “got to.” Jesus had given me a new mind and a new direction, and all the credit is His.</p>
+          <h4>Turn first, then stand</h4>
+          <p>We talk a lot about <span class="sujname">Standing Up For Jesus</span>. Before we stand up for Him, we turn to Him. That goes for the newest believer and for those of us who have been at this for a lifetime.</p>
+          <p>So carry two questions with you this week. Lord, how do You want to change my thinking? And which way am I walking? Here is how they might sound in the places we stand:</p>
+          <ul>
+          <li><b>At the kitchen table:</b> Is there someone I need to see the way Jesus sees them? What would it look like to go to them first?</li>
+          <li><b>At work:</b> Where has my thinking been all about me? What is one honest thing I can do differently on Monday?</li>
+          <li><b>At church:</b> Have I been keeping score with a brother or sister? Can I be the one who crosses the room?</li>
+          <li><b>On Main Street:</b> Do I see customers and strangers, or people God loves? Who can I stop for?</li>
+          <li><b>In government and the public square:</b> Do I want to win the argument, or win the person? Can I speak the truth with kindness?</li>
+          </ul>
+          <p>And when we invite others to turn, remember how God invited us. Paul says it is “the goodness of God” that “leads you to repentance” (Romans 2:4, NKJV). His goodness did it. Let people see that goodness in us.</p>
+          <h4>Come home</h4>
+          <p>Maybe you are a great way off today. Maybe you never left the house, but your heart has been wandering. Either way, the invitation is the same. Let Him change your mind about who He is. Then turn around, and take one step toward home.</p>
+          <p>You will find that He is already on His way to you.</p>
+          <h4>Let’s pray</h4>
+          <p>Lord Jesus, thank You for coming after us. Forgive us for the ways we have wandered and for the thoughts that took us there. Renew our minds, and turn our hearts back to You. Give us the courage to take the next step, and let Your goodness show in us at home, at work, at church, on Main Street, and everywhere You send us.</p>
+          <p>To God be the Glory. Amen.</p>
+          <hr>
+          <p class="mcredit"><i>Scripture taken from the New King James Version®. Copyright © 1982 by Thomas Nelson. Used by permission. All rights reserved.</i></p>
+          <p class="mcredit"><i>Word studies checked in Strong’s, Brown-Driver-Briggs and Thayer’s lexicons, and in Baker’s Evangelical Dictionary of Biblical Theology.</i></p>
+        </div>
+      </article>
     </div>
   </div>
 </section>
@@ -2060,6 +2181,7 @@ addEventListener('blur',()=>{setTimeout(()=>{if(document.activeElement&&document
   </div>
 </section>
 
+
 <section class="band" id="connect" data-tab="sharing">
   <div class="in two">
     <div>
@@ -2479,10 +2601,45 @@ const show=i=>{const k=K[i];if(!k)return;box.innerHTML=(k.intro?`<aside class="k
     E.querySelector('summary').textContent=i===0?'Earlier ones':'Other weeks'}};
 document.addEventListener('click',e=>{const a=e.target.closest('[data-kt]');if(!a)return;e.preventDefault();show(+a.dataset.kt);box.scrollIntoView({block:'start'})});
 if(K.length)show(0);else box.innerHTML='<p class="storyempty">The first column is coming soon.</p>';})();
+/* Daily devotional: today's in full, earlier days listed by date (14 shown, then "Show all") */
+(()=>{const box=document.getElementById('dvNow');if(!box)return;let D=[];try{D=JSON.parse(document.getElementById('dv-data').textContent)}catch(e){}
+const esc=t=>String(t).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+const when=(d,o)=>{const x=new Date(d+'T12:00:00');return isNaN(x)?d:x.toLocaleDateString('en-US',o||{weekday:'long',month:'long',day:'numeric',year:'numeric'})};
+const gw=r=>'https://www.biblegateway.com/passage/?search='+encodeURIComponent(r)+'&version=NKJV';
+const show=i=>{const k=D[i];if(!k)return;
+  box.innerHTML=`<article class="dvday" id="${esc(k.id)}"><p class="dvwhen">${k.date===new Date().toLocaleDateString('en-CA')?'Today, ':''}${when(k.date)}</p>`+
+   (k.quote?`<blockquote class="dvquote">${esc(k.quote)}</blockquote>`:'')+
+   (k.book?`<p class="dvbook">${esc(k.book)}</p>`:'')+`<h3>${esc(k.title)}</h3>`+(k.day?`<p class="dvnum">${esc(k.day)}</p>`:'')+
+   (k.verse?`<p class="dvverse">${esc(k.verse)}</p>`:'')+
+   k.body.split(/\n\s*\n/).map(p=>`<p>${esc(p.trim()).replace(/\[(\d+)\]/g,'<sup>$1</sup>')}</p>`).join('')+
+   (k.notes&&k.notes.length?`<div class="dvnotes">${k.notes.map(n=>`<p>${esc(n)}</p>`).join('')}</div>`:'')+
+   (k.readings&&k.readings.length?`<div class="dvread"><b>Today's Bible reading (NKJV)</b>${k.readings.map(r=>`<a href="${gw(r)}" target="_blank" rel="noopener">${esc(r)} &#8250;</a>`).join(' ')}</div>`:'')+`</article>`;
+  const E=document.getElementById('dvEarlier'),L=document.getElementById('dvList'),M=document.getElementById('dvMore');
+  const rest=D.map((k,j)=>[k,j]).filter(([,j])=>j!==i);
+  if(rest.length){E.hidden=false;const draw=all=>{L.innerHTML=(all?rest:rest.slice(0,14)).map(([k,j])=>`<li><span>${when(k.date,{month:'short',day:'numeric'})}</span><a href="#daily" data-dv="${j}">${esc(k.title)}</a></li>`).join('');M.hidden=all||rest.length<=14};draw(false);M.onclick=()=>draw(true);
+    E.querySelector('summary').textContent=i===0?'Earlier days':'Other days'}};
+document.addEventListener('click',e=>{const a=e.target.closest('[data-dv]');if(!a)return;e.preventDefault();show(+a.dataset.dv);box.scrollIntoView({block:'start'})});
+if(D.length)show(0);else box.innerHTML='<p class="storyempty">The first devotional is coming soon.</p>';})();
+/* Posts: newest in full, earlier ones listed by title (tap to read) */
+(()=>{const box=document.getElementById('postList');if(!box)return;const P=[...box.querySelectorAll('article.post')];if(P.length<2)return;
+const E=document.getElementById('postEarlier'),L=document.getElementById('postEarlierList');E.hidden=false;
+const show=i=>{P.forEach((p,j)=>p.hidden=j!==i);L.innerHTML=P.map((p,j)=>j===i?'':`<li><a href="#posts" data-post="${j}">${p.dataset.title}</a></li>`).join('');E.querySelector('summary').textContent=i===0?'Earlier posts':'Other posts'};
+document.addEventListener('click',e=>{const a=e.target.closest('[data-post]');if(!a)return;e.preventDefault();show(+a.dataset.post);box.scrollIntoView({block:'start'})});show(0)})();
+/* Messages: short summary, then "Read the Whole Story" opens the full message. #msg-SLUG opens it straight away. */
+(()=>{const L=document.getElementById('msgList2');if(!L)return;
+const open=(a,on)=>{const f=a.querySelector('.msgfull'),b=a.querySelector('.msgopen');if(!f)return;f.hidden=!on;b.hidden=on;b.setAttribute('aria-expanded',on)};
+L.querySelectorAll('article.msg .msgfull').forEach(f=>{if(!f.querySelector('.msgclose'))f.insertAdjacentHTML('beforeend','<button class="btn msgclose" type="button">Show the short version</button>')});
+L.addEventListener('click',e=>{const a=e.target.closest('article.msg');if(!a)return;
+  if(e.target.closest('.msgopen')){open(a,true)}
+  else if(e.target.closest('.msgclose')){open(a,false);a.scrollIntoView({block:'start'})}});
+const fromAddr=()=>{const id=decodeURIComponent(location.hash.slice(1));const a=id&&document.getElementById(id);if(a&&a.matches('article.msg'))open(a,true)};
+addEventListener('hashchange',fromAddr);fromAddr();})();
 /* Home "New on the site": newest Kitchen Table piece and newest Pastors' Corner message.
    A pastor's message is an <article class="pastormsg" data-title="..." data-by="Pastor ..., Church"> inside #pastorList, newest first. */
 (()=>{const box=document.getElementById('newCards');if(!box)return;const esc=t=>String(t).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');const cards=[];
 let K=[];const kd=document.getElementById('kt-data');if(kd&&document.getElementById('families')){try{K=JSON.parse(kd.textContent)}catch(e){}}
+const np=document.querySelector('#posts article.post');if(np)cards.push(`<div class="newcard"><span class="kind">New post</span><b>${esc(np.dataset.title)}</b><small>${(()=>{const x=new Date(np.dataset.date+'T12:00:00');return isNaN(x)?'':x.toLocaleDateString('en-US',{month:'long',day:'numeric',year:'numeric'})})()}</small><a class="btn main" href="#posts">Read the post &#8250;</a></div>`);
+const nm=document.querySelector('#msgList2 article.msg');if(nm)cards.push(`<div class="newcard"><span class="kind">New message</span><b>${esc(nm.dataset.title)}</b><small>${esc(nm.querySelector('.msum').textContent.split(/(?<=\.)\s/)[0])}</small><a class="btn main" href="#${nm.id}">Read the message &#8250;</a></div>`);
 if(K.length)cards.push(`<div class="newcard"><span class="kind">From the Kitchen Table</span><b>${esc(K[0].title)}</b><small>By ${esc(K[0].author)}, for parents, grandparents and everyone who serves children</small><a class="btn main" href="#families">Read the column &#8250;</a></div>`);
 if(document.getElementById('pastors')){const pm=document.querySelector('#pastorList .pastormsg');
   cards.push(pm?`<div class="newcard"><span class="kind">Pastors' Corner</span><b>${esc(pm.dataset.title||'A message from a pastor')}</b><small>${esc(pm.dataset.by||'')}</small><a class="btn main" href="#pastors">Read the message &#8250;</a></div>`
