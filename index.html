@@ -22,7 +22,7 @@
 <meta name="twitter:title" content="Standing Up For Jesus">
 <meta name="twitter:description" content="Ambassadors for Jesus, salt and light at the kitchen table, at work, in church, on Main Street, in government and in the public square.">
 <meta name="twitter:image" content="https://standingupforjesus.com/link-preview.png">
-<meta name="suj-build" content="20261229125517">
+<meta name="suj-build" content="20261229125738">
 <title>Standing Up For Jesus</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -270,7 +270,7 @@ input{font:inherit;font-size:16px;padding:12px;border-radius:10px;border:1.5px s
 .post .poem{font-family:Tinos,"Liberation Serif",serif;font-size:19px;line-height:1.55;margin:16px 0;padding:6px 0 6px 18px;border-left:4px solid var(--gold)}
 .post .poem p{margin:0 0 12px}
 .msgs{margin-top:6px}
-.msg{max-width:44em;margin:0 0 34px}
+.msg{max-width:44em;margin:0 0 34px;scroll-margin-top:96px}
 .msg h3{margin-bottom:4px}
 .msg .msub{margin:0 0 12px;color:var(--soft);font-style:italic}
 .msg .msum{font-size:1.12em;line-height:1.6;margin:0 0 16px}
@@ -685,7 +685,7 @@ addEventListener('focus',check);
 /* A phone can keep an older copy of the site open for a long time. While the welcome is showing (nobody is typing then),
    look for a newer copy and, if there is one, open it fresh. Once per new copy, so it can't loop; does nothing if the
    check fails. Runs when the site opens and on each return. */
-const BUILD='20261229125517';let checking=false;
+const BUILD='20261229125738';let checking=false;
 function checkNew(){
   if(checking||BUILD.startsWith('__')||!window.fetch)return;checking=true;
   fetch(location.pathname+'?fresh='+Date.now(),{cache:'no-store',headers:{Range:'bytes=0-3999'}}).then(r=>r.ok?r.text():'').then(t=>{
@@ -2625,14 +2625,14 @@ if(D.length)show(0);else box.innerHTML='<p class="storyempty">The first devotion
 const E=document.getElementById('postEarlier'),L=document.getElementById('postEarlierList');E.hidden=false;
 const show=i=>{P.forEach((p,j)=>p.hidden=j!==i);L.innerHTML=P.map((p,j)=>j===i?'':`<li><a href="#posts" data-post="${j}">${p.dataset.title}</a></li>`).join('');E.querySelector('summary').textContent=i===0?'Earlier posts':'Other posts'};
 document.addEventListener('click',e=>{const a=e.target.closest('[data-post]');if(!a)return;e.preventDefault();show(+a.dataset.post);box.scrollIntoView({block:'start'})});show(0)})();
-/* Messages: short summary, then "Read the Whole Story" opens the full message. #msg-SLUG opens it straight away. */
+/* Messages: short summary, then "Read the Whole Story" opens the full message. #msg-SLUG shows the summary; #msg-SLUG-full opens the whole story. */
 (()=>{const L=document.getElementById('msgList2');if(!L)return;
 const open=(a,on)=>{const f=a.querySelector('.msgfull'),b=a.querySelector('.msgopen');if(!f)return;f.hidden=!on;b.hidden=on;b.setAttribute('aria-expanded',on)};
 L.querySelectorAll('article.msg .msgfull').forEach(f=>{if(!f.querySelector('.msgclose'))f.insertAdjacentHTML('beforeend','<button class="btn msgclose" type="button">Show the short version</button>')});
 L.addEventListener('click',e=>{const a=e.target.closest('article.msg');if(!a)return;
   if(e.target.closest('.msgopen')){open(a,true)}
   else if(e.target.closest('.msgclose')){open(a,false);a.scrollIntoView({block:'start'})}});
-const fromAddr=()=>{const id=decodeURIComponent(location.hash.slice(1));const a=id&&document.getElementById(id);if(a&&a.matches('article.msg'))open(a,true)};
+const fromAddr=()=>{const id=decodeURIComponent(location.hash.slice(1));const f=id&&document.getElementById(id);if(f&&f.matches('article.msg>.msgfull'))open(f.parentElement,true)};
 addEventListener('hashchange',fromAddr);fromAddr();})();
 /* Home "New on the site": newest Kitchen Table piece and newest Pastors' Corner message.
    A pastor's message is an <article class="pastormsg" data-title="..." data-by="Pastor ..., Church"> inside #pastorList, newest first. */
