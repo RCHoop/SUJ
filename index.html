@@ -22,7 +22,7 @@
 <meta name="twitter:title" content="Standing Up For Jesus">
 <meta name="twitter:description" content="Ambassadors for Jesus, salt and light at the kitchen table, at work, in church, on Main Street, in government and in the public square.">
 <meta name="twitter:image" content="https://standingupforjesus.com/link-preview.png">
-<meta name="suj-build" content="20261229125738">
+<meta name="suj-build" content="20261230144905">
 <title>Standing Up For Jesus</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -255,6 +255,15 @@ input{font:inherit;font-size:16px;padding:12px;border-radius:10px;border:1.5px s
 .dvday sup{font-size:.7em;line-height:0}
 .dvnotes{font-size:15px;color:var(--soft);margin-top:10px}
 .dvnotes p{margin:.15em 0}
+.dvday .dvlabel{margin:10px 0 6px;font-size:20px;font-weight:700;color:light-dark(var(--navy),#fff)}
+.dvday .dvsep{margin:14px 0;color:var(--soft);letter-spacing:.05em}
+.dvday .dvreadline{margin:14px 0 0;font-weight:700}
+.dvday .dvprayhead{margin:22px 0 6px;font-weight:700;letter-spacing:.04em}
+.dvday .dvprayer{margin:6px 0 10px}
+.dvday .dvpverse{margin:8px 0;padding-left:14px;border-left:3px solid var(--gold);font-style:italic}
+.dvday .dvspecial{font-size:16px}
+.dvday .dvsub{margin:16px 0 0}
+.dvday a{overflow-wrap:anywhere}
 .dvread{margin-top:16px;padding:12px 16px;border:1px solid var(--line);border-radius:12px;background:var(--card)}
 .dvread b{display:block;margin-bottom:4px}
 .dvread a{margin-right:14px;white-space:nowrap}
@@ -277,6 +286,12 @@ input{font:inherit;font-size:16px;padding:12px;border-radius:10px;border:1.5px s
 .msg .msgopen{white-space:normal;text-align:center}
 .msgfull{margin-top:18px;padding-top:6px;border-top:2px solid var(--gold)}
 .msgfull h4{font-size:1.2em;margin:26px 0 8px}
+.tellus{max-width:44em;margin-top:8px;padding:18px;border:2px solid var(--gold);border-radius:14px;background:var(--card)}
+.tellus h3{margin:0 0 8px}
+.tellus .tellq{font-size:1.1em;font-weight:700;line-height:1.5;margin:0 0 14px}
+.tellus .fine{margin:12px 0 0}
+.msgfull h5{font-size:1.05em;margin:20px 0 6px;color:light-dark(var(--navy),#fff)}
+.msgfull li a,.msgfull p a{overflow-wrap:anywhere}
 .msgfull ul{padding-left:20px}
 .msgfull li{margin-bottom:8px}
 .msgfull hr{border:0;border-top:1px solid var(--line);margin:26px 0 12px}
@@ -685,7 +700,7 @@ addEventListener('focus',check);
 /* A phone can keep an older copy of the site open for a long time. While the welcome is showing (nobody is typing then),
    look for a newer copy and, if there is one, open it fresh. Once per new copy, so it can't loop; does nothing if the
    check fails. Runs when the site opens and on each return. */
-const BUILD='20261229125738';let checking=false;
+const BUILD='20261230144905';let checking=false;
 function checkNew(){
   if(checking||BUILD.startsWith('__')||!window.fetch)return;checking=true;
   fetch(location.pathname+'?fresh='+Date.now(),{cache:'no-store',headers:{Range:'bytes=0-3999'}}).then(r=>r.ok?r.text():'').then(t=>{
@@ -980,7 +995,7 @@ addEventListener('blur',()=>{setTimeout(()=>{if(document.activeElement&&document
         <h3>In every arena</h3>
         <p>In the public square, the corporate world, on Main Street, at work, at home and at the kitchen table, we have to be standing up for Jesus.</p>
         <p>Not to be obnoxious, and not to be a bother to everybody. We step forward with the peaceful, loving way Jesus showed us, the way God has given to us. It's not us that's powerful. It's the message that's powerful.</p>
-        <p><a href="#stand" style="color:var(--gold2)">See the six arenas</a></p>
+        <p><a href="#stand" style="color:var(--gold2)">See the seven arenas</a></p>
       </div>
     </div>
     <p style="margin-top:22px">Be standing up for Jesus in every message and every chance you have. Make it beautiful, just like our Savior is. Please join us. Step up. Be standing up for Jesus.</p>
@@ -1074,7 +1089,7 @@ addEventListener('blur',()=>{setTimeout(()=>{if(document.activeElement&&document
     <div class="quote">"But we have this treasure in earthen vessels, that the excellence of the power may be of God and not of us."<small>2 Corinthians 4:7 (NKJV)</small></div>
     <p>We must be open to constant connection and communication with our Father. We must listen for and follow the active commands of our Lord and King, Jesus. As He told us, if we love Him, we will keep His commandments.</p>
     <div class="quote">"If you love Me, keep My commandments."<small>John 14:15 (NKJV)</small></div>
-    <p><a href="#stand">See the six arenas where we stand</a></p>
+    <p><a href="#stand">See the seven arenas where we stand</a></p>
   </div></div>
 </section>
 
@@ -1135,7 +1150,7 @@ addEventListener('blur',()=>{setTimeout(()=>{if(document.activeElement&&document
 <section class="band paper" id="stand" data-tab="arenas">
   <div class="in">
     <h2>Where we stand up</h2>
-    <p style="max-width:40em">Two divisions, six arenas, one calling. Whether in a private place or a public one, we are Standing Up For Jesus. Pick the arena in front of you this week.</p>
+    <p style="max-width:40em">Two divisions, seven arenas, one calling. Whether in a private place or a public one, we are Standing Up For Jesus. Pick the arena in front of you this week.</p>
     <h3 class="dv">Private<small>Where we live and work.</small></h3>
     <div class="arenas a2" id="arPriv"></div>
     <h3 class="dv">Public<small>Where we gather with others.</small></h3>
@@ -1171,6 +1186,111 @@ addEventListener('blur',()=>{setTimeout(()=>{if(document.activeElement&&document
         <p>"Therefore I exhort first of all that supplications, prayers, intercessions, and giving of thanks be made for all men, for kings and all who are in authority, that we may lead a quiet and peaceable life in all godliness and reverence." 1 Timothy 2:1-2 (NKJV)</p>
         <p>Pray for those who lead by name, every week.</p>
       </div>
+    </div>
+  </div>
+</section>
+
+<section class="band paper" id="health" data-tab="arenas">
+  <div class="in">
+    <h2>Health</h2>
+    <div class="msgs">
+      <article class="msg" id="msg-caring-for-the-temple" data-title="Caring for the Temple" data-date="2026-12-30">
+        <h3>Caring for the Temple</h3>
+        <p class="msub">A program for warriors in the Health arena</p>
+        <p class="msum">In Jerusalem, people traveled for days to reach the temple, because that was where they met with God. Then Paul told ordinary believers something that must have stopped them cold. Your body is the temple now. The Holy Spirit lives in you. So how we eat, rest, move and care for one another is part of how we serve our Father's kingdom. This isn't about a perfect body. A temple can be old, tired or sick, and God is still at home in it. Here is how to care for yours, and how to help someone else care for theirs.</p>
+        <button class="btn main msgopen" type="button" aria-expanded="false" aria-controls="msg-caring-for-the-temple-full">Read the Whole Story &#8250;</button>
+        <div class="msgfull" id="msg-caring-for-the-temple-full" hidden>
+          <h4>Whose temple is it?</h4>
+          <p>Have you ever walked into a church and lowered your voice without being told? You knew whose house it was.</p>
+          <p>Now read what Paul wrote to the believers in Corinth:</p>
+          <blockquote>“Or do you not know that your body is the temple of the Holy Spirit who is in you, whom you have from God, and you are not your own? For you were bought at a price; therefore glorify God in your body and in your spirit, which are God’s.” (1 Corinthians 6:19-20, NKJV)</blockquote>
+          <p>The Greek word Paul used for temple is naos (nah-OSS). It doesn’t mean the courtyard where the crowds stood. It means the sanctuary itself, the holy place at the center. That is the word he used for you.</p>
+          <p>And look at the price. Jesus paid for you with His own life. Nobody pays that much for something that doesn’t matter.</p>
+          <h4>Keep the temple clean</h4>
+          <p>Let’s be honest about where that verse sits. Paul was writing about sexual sin. The verse just before it begins, “Flee sexual immorality” (1 Corinthians 6:18, NKJV).</p>
+          <p>So caring for the temple is about more than what we eat. It is about what we look at and what we do when no one is watching. Pornography has no place in the temple of God. If that is your battle, you are not the only one, and you don’t have to fight it alone. Tell Jesus the truth. Then tell one believer you trust, and ask for help. He forgives, and He makes us clean.</p>
+          <p>It is also about how we see other people. David said, “I am fearfully and wonderfully made” (Psalm 139:14, NKJV). That is true of the baby in the womb. It is true of the man in the wheelchair and the grandmother who no longer remembers your name. God made every one of them.</p>
+          <h4>Ready for the Father’s work</h4>
+          <p>Why does our health matter to the kingdom? Because God does so much of His work through people. He uses hands that carry a meal, feet that walk next door and arms that hold a child.</p>
+          <blockquote>“Present your bodies a living sacrifice, holy, acceptable to God, which is your reasonable service.” (Romans 12:1, NKJV)</blockquote>
+          <p>We don’t care for our bodies so people will admire them. We care for them so they are ready when He calls.</p>
+          <p>Jesus cared about bodies too. He went about all Galilee teaching, preaching the good news and “healing all kinds of sickness and all kinds of disease among the people” (Matthew 4:23, NKJV). Paul’s friend and traveling companion was a doctor, “Luke the beloved physician” (Colossians 4:14, NKJV). And in the story Jesus told, the good Samaritan stopped for a stranger, bandaged his wounds and took care of him (Luke 10:34).</p>
+          <p>John even prayed for the health of his friend Gaius:</p>
+          <blockquote>“Beloved, I pray that you may prosper in all things and be in health, just as your soul prospers.” (3 John 1:2, NKJV)</blockquote>
+          <p>The Greek word there is hugiaino (hoog-ee-AH-ee-no). We get our word hygiene from it. John had his friend’s body and soul in the same prayer.</p>
+          <h4>If you are sick today</h4>
+          <p>Please don’t skip this part. It was written for you.</p>
+          <p>You may be living with pain, a disability or a diagnosis you never asked for. Maybe someone told you that you would be well if you only had more faith. Listen to what Jesus said when His disciples asked whose sin had made a man blind:</p>
+          <blockquote>“Neither this man nor his parents sinned, but that the works of God should be revealed in him.” (John 9:3, NKJV)</blockquote>
+          <p>Epaphroditus served right beside Paul, and he “was sick almost unto death” (Philippians 2:27, NKJV). Paul himself asked three times for his own thorn in the flesh to be taken away. The Lord didn’t scold him. He said, “My grace is sufficient for you, for My strength is made perfect in weakness” (2 Corinthians 12:9, NKJV).</p>
+          <p>Being sick is not a sign of weak faith. The Holy Spirit does not move out when the body breaks down. Some of the strongest warriors in God’s army are praying from a hospital bed right now.</p>
+          <blockquote>“Even though our outward man is perishing, yet the inward man is being renewed day by day.” (2 Corinthians 4:16, NKJV)</blockquote>
+          <p>So we pray for healing, and we mean it. We thank God for doctors, nurses and medicine. And we stay beside you either way.</p>
+          <h4>They are already doing it</h4>
+          <p>These people have put Jesus and health together in different ways. We list them because we can learn from them. Tap a name to see for yourself.</p>
+          <h5>Clinics that carry His name</h5>
+          <ul>
+          <li><a href="https://injesusnamemedicalministry.org/about-us/" target="_blank" rel="noopener">In Jesus Name Medical Ministry</a> in Nevada: Christian doctors and nurses team up with local churches and give free care. They say they have held more than 250 clinics. <a href="https://cccarson.com/events/in-jesus-name-medical-ministry/2026-11-21" target="_blank" rel="noopener">Calvary Chapel in Carson City</a> opened its doors for one on November 21, 2026.</li>
+          <li><a href="https://www.christhealthcareministry.org/" target="_blank" rel="noopener">Christ Health Care Ministry</a> in Goshen and Ferndale, New York: They give free primary care to people with no insurance, and they “share the good news that Jesus loves them.”</li>
+          <li><a href="https://goodsamcobb.org/about-us/mission.html" target="_blank" rel="noopener">The Good Samaritan Health Center of Cobb</a> in Marietta, Georgia: Its mission is “To spread the love of Christ by providing quality healthcare to those in need.”</li>
+          <li><a href="https://www.mercyships.org/our-mission/" target="_blank" rel="noopener">Mercy Ships</a>: These are hospitals that sail. Their mission begins, “We follow the 2,000-year-old model of Jesus.”</li>
+          </ul>
+          <h5>Practitioners in their own offices</h5>
+          <ul>
+          <li><a href="https://www.wgcu.org/culture-and-connections/2025-08-26/one-fort-myers-clinic-offers-patients-healing-and-prayer" target="_blank" rel="noopener">A doctor in Fort Myers, Florida</a>: He asks his patients, “Hey, would it be OK if I prayed with you?” If someone says no, he says, “I don’t force that.” (Reported in 2025.)</li>
+          <li><a href="https://radianthealthnmc.org/" target="_blank" rel="noopener">Radiant Health</a> in Gilbert, Arizona: This naturopathic practice calls itself “a Christ-centered clinic” and speaks of “putting God’s love and provision into action.”</li>
+          <li><a href="https://christiannaturopathic.org/" target="_blank" rel="noopener">The Christian Association of Naturopathic Physicians</a>: It brings together naturopathic doctors and students who follow Christ, and it lists members by state.</li>
+          </ul>
+          <h5>Right in the church</h5>
+          <ul>
+          <li><a href="https://wels.net/parish-nurses-minister-to-body-and-soul/" target="_blank" rel="noopener">St. John in Lannon, Wisconsin</a>: Nurses in the congregation check blood pressure after Sunday worship. Their work also includes visits to people who can’t get out, encouragement and prayer.</li>
+          <li><a href="https://reporter.lcms.org/2016/walk-with-pastor/" target="_blank" rel="noopener">St. Paul Lutheran in Jacksonville, Florida</a>: The pastor invited everyone to walk with him at six in the morning. They stopped partway for Scripture and prayer, and other people on the track joined in. (Reported in 2016.)</li>
+          </ul>
+          <p>A walk, a blood pressure cuff and a kind question. You could start with any one of those.</p>
+          <h4>Your first step</h4>
+          <p>Pick one. Just one. Do it this week.</p>
+          <h5>For your own temple</h5>
+          <ul>
+          <li>Thank God for your body as it is today, out loud. Start there.</li>
+          <li>Take a walk and pray for each house you pass. If you can’t walk, pray down your street from your chair. The CDC says <a href="https://www.cdc.gov/physical-activity-basics/adding-adults/" target="_blank" rel="noopener">some physical activity is better than none</a>. If you have a health condition or a disability, ask your doctor what is right for you.</li>
+          <li>Rest. Jesus told His own tired disciples, “Come aside by yourselves to a deserted place and rest a while” (Mark 6:31, NKJV).</li>
+          <li>Make the appointment you have been putting off.</li>
+          </ul>
+          <h5>If you care for patients</h5>
+          <ul>
+          <li>Pray for each one by name before you open the door.</li>
+          <li>Ask before you pray with someone, and honor the answer. Give the same good care either way.</li>
+          <li>Give an hour to someone who can’t pay.</li>
+          <li>Invite one other Christian practitioner to join you here.</li>
+          </ul>
+          <h5>For your church or your family</h5>
+          <ul>
+          <li>Ask the nurses in your church if they would check blood pressure one Sunday a month.</li>
+          <li>Drive someone to the doctor, and stay with them.</li>
+          <li>Take a meal to a person who is caring for someone sick. They get tired too.</li>
+          <li>Eat one meal together at the table this week, with the phones in another room.</li>
+          </ul>
+          <h4>How we carry it</h4>
+          <p>We tell the truth, and we tell it with love.</p>
+          <ul>
+          <li>We never tell a sick person that their faith is too small.</li>
+          <li>We never promise a healing. We ask God for it, and we trust Him with the answer.</li>
+          <li>Faith and medicine are not enemies. Keep your appointments, and don’t stop a medicine or a treatment without talking to your own doctor.</li>
+          <li>We don’t sell health products. You won’t find pills, powders or programs for sale on this page.</li>
+          </ul>
+          <p>And we don’t hide His name. A person can have a strong heart, good numbers and no peace at all. The best health in the world lasts a lifetime. What Jesus gives lasts forever.</p>
+          <h4>Tell us what happened</h4>
+          <p>Did you try one? <a href="#stories">Share your story</a>, so somebody else can say, “I could do that.” Tell us only what you are glad for other people to read, and please leave out anyone else’s name and medical details. And if you know a clinic, a practitioner or a church that is standing up for Jesus this way, <a href="#stories">tell us about it</a>. We would love to learn from them.</p>
+          <p><span class="sujname">Standing Up For Jesus</span> isn’t about any one denomination, and it isn’t about any one kind of medicine. It’s about Him.</p>
+          <h4>Let’s pray</h4>
+          <p>Father, thank You for the body You gave me. It is Yours. Forgive me for the times I have forgotten that. Be with everyone who is hurting today, and put Your healing hand on them. Bless the doctors, the nurses and all who care for the sick. Make me ready for the work You have for me, in whatever strength I have. In Jesus’ name.</p>
+          <p>To God be the Glory. Amen.</p>
+          <hr>
+          <p class="mcredit"><i>This page is for teaching and encouragement. It is not medical advice, and it doesn’t take the place of your own doctor. In an emergency in the United States, call 911.</i></p>
+          <p class="mcredit"><i>We name these people and places because we can learn from what they have done. None of them is connected with <span class="sujname">Standing Up For Jesus</span>, and none has endorsed it. We are not recommending any treatment or product they offer. Details were checked on December 30, 2026.</i></p>
+          <p class="mcredit"><i>Scripture taken from the New King James Version®. Copyright © 1982 by Thomas Nelson. Used by permission. All rights reserved.</i></p>
+        </div>
+      </article>
     </div>
   </div>
 </section>
@@ -2181,7 +2301,6 @@ addEventListener('blur',()=>{setTimeout(()=>{if(document.activeElement&&document
   </div>
 </section>
 
-
 <section class="band" id="connect" data-tab="sharing">
   <div class="in two">
     <div>
@@ -2606,14 +2725,30 @@ if(K.length)show(0);else box.innerHTML='<p class="storyempty">The first column i
 const esc=t=>String(t).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
 const when=(d,o)=>{const x=new Date(d+'T12:00:00');return isNaN(x)?d:x.toLocaleDateString('en-US',o||{weekday:'long',month:'long',day:'numeric',year:'numeric'})};
 const gw=r=>'https://www.biblegateway.com/passage/?search='+encodeURIComponent(r)+'&version=NKJV';
+const link=t=>esc(t).replace(/https:\/\/lylebrennan\.com[^\s<]*?(?=[.,]?(\s|$))/g,u=>`<a href="${u}" target="_blank" rel="noopener">${u}</a>`).replace(/\b[\w.]+@lylebrennan\.com\b/g,m=>`<a href="mailto:${m}">${m}</a>`);
+const sup=t=>t.replace(/\[(\d+)\]/g,'<sup>$1</sup>');
+/* Each day is Lyle's web post, word for word and in his order (blocks). Only the look is ours.
+   The full NKJV chapters are not printed: their references link to that day's page on Lyle's site. */
+const blk=(b,k)=>{switch(b.k){
+  case 'label':return `<p class="dvlabel">${esc(b.text)}</p>`;
+  case 'quote':return `<blockquote class="dvquote">${esc(b.text)}</blockquote>`;
+  case 'sep':return `<p class="dvsep">${esc(b.text)}</p>`;
+  case 'book':return `<p class="dvbook">${esc(b.text)}</p>`;
+  case 'title':return `<h3>${esc(b.text)}</h3>`;
+  case 'day':return `<p class="dvnum">${esc(b.text)}</p>`;
+  case 'verse':return `<p class="dvverse">${esc(b.text)}</p>`;
+  case 'p':return `<p>${sup(link(b.text))}</p>`;
+  case 'notes':return `<div class="dvnotes">${b.lines.map(n=>`<p>${esc(n)}</p>`).join('')}</div>`;
+  case 'readline':return `<p class="dvreadline">${esc(b.text)}</p>`;
+  case 'readings':return `<div class="dvread">${b.refs.map(r=>`<a href="${esc(k.source)}" target="_blank" rel="noopener">${esc(r)} &#8250;</a>`).join(' ')}</div>`;
+  case 'prayerhead':return `<p class="dvprayhead"><a href="${esc(b.href)}" target="_blank" rel="noopener">${esc(b.text)}</a></p>`;
+  case 'prayer':return `<p class="dvprayer">${link(b.text)}</p>`;
+  case 'pverse':return `<p class="dvpverse">${esc(b.text)}</p>`;
+  case 'special':return `<p class="dvspecial"><b>${esc(b.lead)}</b> ${link(b.text)}</p>`;
+  case 'subscribe':return `<p class="dvsub"><a class="btn main" href="${esc(b.href)}" target="_blank" rel="noopener">${esc(b.text)}</a></p>`;
+  default:return ''}};
 const show=i=>{const k=D[i];if(!k)return;
-  box.innerHTML=`<article class="dvday" id="${esc(k.id)}"><p class="dvwhen">${k.date===new Date().toLocaleDateString('en-CA')?'Today, ':''}${when(k.date)}</p>`+
-   (k.quote?`<blockquote class="dvquote">${esc(k.quote)}</blockquote>`:'')+
-   (k.book?`<p class="dvbook">${esc(k.book)}</p>`:'')+`<h3>${esc(k.title)}</h3>`+(k.day?`<p class="dvnum">${esc(k.day)}</p>`:'')+
-   (k.verse?`<p class="dvverse">${esc(k.verse)}</p>`:'')+
-   k.body.split(/\n\s*\n/).map(p=>`<p>${esc(p.trim()).replace(/\[(\d+)\]/g,'<sup>$1</sup>')}</p>`).join('')+
-   (k.notes&&k.notes.length?`<div class="dvnotes">${k.notes.map(n=>`<p>${esc(n)}</p>`).join('')}</div>`:'')+
-   (k.readings&&k.readings.length?`<div class="dvread"><b>Today's Bible reading (NKJV)</b>${k.readings.map(r=>`<a href="${gw(r)}" target="_blank" rel="noopener">${esc(r)} &#8250;</a>`).join(' ')}</div>`:'')+`</article>`;
+  box.innerHTML=`<article class="dvday" id="${esc(k.id)}"><p class="dvwhen">${k.date===new Date().toLocaleDateString('en-CA')?'Today, ':''}${when(k.date)}</p>`+(k.blocks||[]).map(b=>blk(b,k)).join('')+`</article>`;
   const E=document.getElementById('dvEarlier'),L=document.getElementById('dvList'),M=document.getElementById('dvMore');
   const rest=D.map((k,j)=>[k,j]).filter(([,j])=>j!==i);
   if(rest.length){E.hidden=false;const draw=all=>{L.innerHTML=(all?rest:rest.slice(0,14)).map(([k,j])=>`<li><span>${when(k.date,{month:'short',day:'numeric'})}</span><a href="#daily" data-dv="${j}">${esc(k.title)}</a></li>`).join('');M.hidden=all||rest.length<=14};draw(false);M.onclick=()=>draw(true);
@@ -2626,7 +2761,7 @@ const E=document.getElementById('postEarlier'),L=document.getElementById('postEa
 const show=i=>{P.forEach((p,j)=>p.hidden=j!==i);L.innerHTML=P.map((p,j)=>j===i?'':`<li><a href="#posts" data-post="${j}">${p.dataset.title}</a></li>`).join('');E.querySelector('summary').textContent=i===0?'Earlier posts':'Other posts'};
 document.addEventListener('click',e=>{const a=e.target.closest('[data-post]');if(!a)return;e.preventDefault();show(+a.dataset.post);box.scrollIntoView({block:'start'})});show(0)})();
 /* Messages: short summary, then "Read the Whole Story" opens the full message. #msg-SLUG shows the summary; #msg-SLUG-full opens the whole story. */
-(()=>{const L=document.getElementById('msgList2');if(!L)return;
+(()=>{const L=document;if(!L.querySelector('article.msg'))return;
 const open=(a,on)=>{const f=a.querySelector('.msgfull'),b=a.querySelector('.msgopen');if(!f)return;f.hidden=!on;b.hidden=on;b.setAttribute('aria-expanded',on)};
 L.querySelectorAll('article.msg .msgfull').forEach(f=>{if(!f.querySelector('.msgclose'))f.insertAdjacentHTML('beforeend','<button class="btn msgclose" type="button">Show the short version</button>')});
 L.addEventListener('click',e=>{const a=e.target.closest('article.msg');if(!a)return;
@@ -2641,14 +2776,16 @@ let K=[];const kd=document.getElementById('kt-data');if(kd&&document.getElementB
 const np=document.querySelector('#posts article.post');if(np)cards.push(`<div class="newcard"><span class="kind">New post</span><b>${esc(np.dataset.title)}</b><small>${(()=>{const x=new Date(np.dataset.date+'T12:00:00');return isNaN(x)?'':x.toLocaleDateString('en-US',{month:'long',day:'numeric',year:'numeric'})})()}</small><a class="btn main" href="#posts">Read the post &#8250;</a></div>`);
 const nm=document.querySelector('#msgList2 article.msg');if(nm)cards.push(`<div class="newcard"><span class="kind">New message</span><b>${esc(nm.dataset.title)}</b><small>${esc(nm.querySelector('.msum').textContent.split(/(?<=\.)\s/)[0])}</small><a class="btn main" href="#${nm.id}">Read the message &#8250;</a></div>`);
 if(K.length)cards.push(`<div class="newcard"><span class="kind">From the Kitchen Table</span><b>${esc(K[0].title)}</b><small>By ${esc(K[0].author)}, for parents, grandparents and everyone who serves children</small><a class="btn main" href="#families">Read the column &#8250;</a></div>`);
+let DV=[];const dd=document.getElementById('dv-data');if(dd&&document.getElementById('daily')){try{DV=JSON.parse(dd.textContent)}catch(e){}}
+if(DV.length)cards.push(`<div class="newcard"><span class="kind">Daily devotional</span><b>${esc(DV[0].title)}</b><small>By Walter Henrichsen, sent each morning by Lyle Brennan</small><a class="btn main" href="#daily">Read today's devotional &#8250;</a></div>`);
 if(document.getElementById('pastors')){const pm=document.querySelector('#pastorList .pastormsg');
   cards.push(pm?`<div class="newcard"><span class="kind">Pastors' Corner</span><b>${esc(pm.dataset.title||'A message from a pastor')}</b><small>${esc(pm.dataset.by||'')}</small><a class="btn main" href="#pastors">Read the message &#8250;</a></div>`
     :`<div class="newcard"><span class="kind">Pastors' Corner</span><b>Pastors from many churches, one Lord</b><small>Our first guest pastor's message is coming soon.</small><a class="btn main" href="#pastors">Visit Pastors' Corner &#8250;</a></div>`)}
 if(cards.length)box.innerHTML=cards.join('');else document.getElementById('newSite').hidden=true;})();
-const ic={church:'<rect x="14" y="30" width="36" height="24"/><path d="M10 31L32 16L54 31z"/><rect x="29" y="4" width="6" height="14"/><rect x="25" y="8" width="14" height="4"/><rect x="27" y="40" width="10" height="14" rx="5" fill="#fbf1dc"/>',square:'<rect x="22" y="30" width="20" height="22"/><rect x="16" y="52" width="32" height="5"/><path d="M18 30h28l-3-6H21z"/><rect x="30" y="10" width="4" height="14"/><circle cx="32" cy="9" r="5"/>',table:'<rect x="8" y="22" width="48" height="6" rx="2"/><rect x="12" y="28" width="5" height="22"/><rect x="47" y="28" width="5" height="22"/><path d="M24 22v-8h16v8" fill="none" stroke-width="3"/>',work:'<rect x="8" y="20" width="48" height="32" rx="4"/><path d="M24 20v-7h16v7" fill="none" stroke-width="3"/><rect x="8" y="32" width="48" height="4" fill="#fbf1dc"/>',main:'<path d="M6 26l6-14h40l6 14z"/><rect x="10" y="26" width="44" height="26"/><rect x="18" y="34" width="10" height="18" fill="#fbf1dc"/><rect x="34" y="32" width="14" height="10" fill="#fbf1dc"/>',gov:'<path d="M32 6l24 12H8z"/><rect x="10" y="20" width="44" height="4"/><rect x="13" y="26" width="5" height="20"/><rect x="23" y="26" width="5" height="20"/><rect x="36" y="26" width="5" height="20"/><rect x="46" y="26" width="5" height="20"/><rect x="8" y="48" width="48" height="6"/>'};
+const ic={health:'<path d="M32 55C15 42 8 33 8 23c0-8 6-13 13-13 5 0 9 3 11 7 2-4 6-7 11-7 7 0 13 5 13 13 0 10-7 19-24 32z"/><rect x="29" y="18" width="6" height="22" fill="#fbf1dc" stroke="none"/><rect x="22" y="25" width="20" height="6" fill="#fbf1dc" stroke="none"/>',church:'<rect x="14" y="30" width="36" height="24"/><path d="M10 31L32 16L54 31z"/><rect x="29" y="4" width="6" height="14"/><rect x="25" y="8" width="14" height="4"/><rect x="27" y="40" width="10" height="14" rx="5" fill="#fbf1dc"/>',square:'<rect x="22" y="30" width="20" height="22"/><rect x="16" y="52" width="32" height="5"/><path d="M18 30h28l-3-6H21z"/><rect x="30" y="10" width="4" height="14"/><circle cx="32" cy="9" r="5"/>',table:'<rect x="8" y="22" width="48" height="6" rx="2"/><rect x="12" y="28" width="5" height="22"/><rect x="47" y="28" width="5" height="22"/><path d="M24 22v-8h16v8" fill="none" stroke-width="3"/>',work:'<rect x="8" y="20" width="48" height="32" rx="4"/><path d="M24 20v-7h16v7" fill="none" stroke-width="3"/><rect x="8" y="32" width="48" height="4" fill="#fbf1dc"/>',main:'<path d="M6 26l6-14h40l6 14z"/><rect x="10" y="26" width="44" height="26"/><rect x="18" y="34" width="10" height="18" fill="#fbf1dc"/><rect x="34" y="32" width="14" height="10" fill="#fbf1dc"/>',gov:'<path d="M32 6l24 12H8z"/><rect x="10" y="20" width="44" height="4"/><rect x="13" y="26" width="5" height="20"/><rect x="23" y="26" width="5" height="20"/><rect x="36" y="26" width="5" height="20"/><rect x="46" y="26" width="5" height="20"/><rect x="8" y="48" width="48" height="6"/>'};
 const card=a=>`<div class="ar"><svg viewBox="0 0 64 64" aria-hidden="true" fill="#d9a441" stroke="#d9a441">${ic[a[0]]}</svg><h3>${a[1]}</h3><p>${a[2]}</p><ul>${a[3].map(x=>`<li>${x}</li>`).join('')}</ul>${a[4]?`<p><a href="${a[4][0]}">${a[4][1]}</a></p>`:''}</div>`;
 const PRIV=[["table","The Kitchen Table","Our families and the next generation.",["Pray together at meals","Talk about faith with your children and grandchildren","Open your home to a neighbor"],["#families","Read the Kitchen Table column"]],["work","The Work Place","Where we spend most of our week.",["Be known for honest work","Speak of Jesus with grace when asked","Pray for coworkers by name"]]];
-const PUB=[["church","The Church","The whole body of believers, with Christ as its head.",["Serve in your local church","Pray for your pastor and leaders","Stand with believers beyond your own denomination"],["#church","Bring it to your church"]],["main","Main Street","Our neighbors, clubs and businesses.",["Invite one person to church","Bring the message to your club","Serve where your town has need"]],["gov","Government at all levels","Holding leaders to the issues, and praying for them.",["Learn the issues before your officials","Write to officials and staff","Pray for leaders every week"],["#government","Issues and prayer"]],["square","The Public Square","School boards, planning and zoning, the American Legion, garden clubs and every public meeting.",["Speak at public meetings","Stand for Biblical values, with love","Bring others to stand with you"],["#square","How to speak at a meeting"]]];
+const PUB=[["church","The Church","The whole body of believers, with Christ as its head.",["Serve in your local church","Pray for your pastor and leaders","Stand with believers beyond your own denomination"],["#church","Bring it to your church"]],["main","Main Street","Our neighbors, clubs and businesses.",["Invite one person to church","Bring the message to your club","Serve where your town has need"]],["health","Health","Your body is the temple now.",["Rest","Make the appointment you have been putting off","Drive someone to the doctor, and stay with them"],["#health","Caring for the Temple"]],["gov","Government at all levels","Holding leaders to the issues, and praying for them.",["Learn the issues before your officials","Write to officials and staff","Pray for leaders every week"],["#government","Issues and prayer"]],["square","The Public Square","School boards, planning and zoning, the American Legion, garden clubs and every public meeting.",["Speak at public meetings","Stand for Biblical values, with love","Bring others to stand with you"],["#square","How to speak at a meeting"]]];
 document.getElementById('arPriv').innerHTML=PRIV.map(card).join('');
 document.getElementById('arPub').innerHTML=PUB.map(card).join('');
 
@@ -2855,7 +2992,7 @@ if(navMark){for(const p of parts){
 const GROUPS=[
   ['home',[['home','The Home page'],['starthere'],['letter','Welcome letter: "Welcome, fellow traveler"'],['bridge','Why we stand up: the washed-out bridge']]],
   ['jesus',null],['message',null],
-  ['arenas',[['stand'],['square','The Public Square: speak at public meetings'],['government','Government at all levels']]],
+  ['arenas',[['stand'],['mainstreet'],['health'],['square','The Public Square: speak at public meetings'],['government','Government at all levels']]],
   ['joinus',null],['sharing',null]];
 const sm=document.createElement('div');
 sm.id='sitemenu';sm.hidden=true;sm.setAttribute('role','dialog');sm.setAttribute('aria-modal','true');sm.setAttribute('aria-labelledby','smTitle');
