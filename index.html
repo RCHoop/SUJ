@@ -22,7 +22,7 @@
 <meta name="twitter:title" content="Standing Up For Jesus">
 <meta name="twitter:description" content="Ambassadors for Jesus, salt and light at the kitchen table, at work, in church, on Main Street, in government and in the public square.">
 <meta name="twitter:image" content="https://standingupforjesus.com/link-preview.png">
-<meta name="suj-build" content="20261230144905">
+<meta name="suj-build" content="20261230145047">
 <title>Standing Up For Jesus</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -700,7 +700,7 @@ addEventListener('focus',check);
 /* A phone can keep an older copy of the site open for a long time. While the welcome is showing (nobody is typing then),
    look for a newer copy and, if there is one, open it fresh. Once per new copy, so it can't loop; does nothing if the
    check fails. Runs when the site opens and on each return. */
-const BUILD='20261230144905';let checking=false;
+const BUILD='20261230145047';let checking=false;
 function checkNew(){
   if(checking||BUILD.startsWith('__')||!window.fetch)return;checking=true;
   fetch(location.pathname+'?fresh='+Date.now(),{cache:'no-store',headers:{Range:'bytes=0-3999'}}).then(r=>r.ok?r.text():'').then(t=>{
@@ -1286,7 +1286,7 @@ addEventListener('blur',()=>{setTimeout(()=>{if(document.activeElement&&document
           <p>Father, thank You for the body You gave me. It is Yours. Forgive me for the times I have forgotten that. Be with everyone who is hurting today, and put Your healing hand on them. Bless the doctors, the nurses and all who care for the sick. Make me ready for the work You have for me, in whatever strength I have. In Jesus’ name.</p>
           <p>To God be the Glory. Amen.</p>
           <hr>
-          <p class="mcredit"><i>This page is for teaching and encouragement. It is not medical advice, and it doesn’t take the place of your own doctor. In an emergency in the United States, call 911.</i></p>
+          <p class="mcredit"><i>This is teaching and encouragement from people who care about you. Your own doctor knows you, so please talk with them before you change your care. In an emergency in the United States, call 911.</i></p>
           <p class="mcredit"><i>We name these people and places because we can learn from what they have done. None of them is connected with <span class="sujname">Standing Up For Jesus</span>, and none has endorsed it. We are not recommending any treatment or product they offer. Details were checked on December 30, 2026.</i></p>
           <p class="mcredit"><i>Scripture taken from the New King James Version®. Copyright © 1982 by Thomas Nelson. Used by permission. All rights reserved.</i></p>
         </div>
