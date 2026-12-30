@@ -22,7 +22,7 @@
 <meta name="twitter:title" content="Standing Up For Jesus">
 <meta name="twitter:description" content="Ambassadors for Jesus, salt and light at the kitchen table, at work, in church, on Main Street, in government and in the public square.">
 <meta name="twitter:image" content="https://standingupforjesus.com/link-preview.png">
-<meta name="suj-build" content="20261230145047">
+<meta name="suj-build" content="20261230182143">
 <title>Standing Up For Jesus</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -284,6 +284,24 @@ input{font:inherit;font-size:16px;padding:12px;border-radius:10px;border:1.5px s
 .msg .msub{margin:0 0 12px;color:var(--soft);font-style:italic}
 .msg .msum{font-size:1.12em;line-height:1.6;margin:0 0 16px}
 .msg .msgopen{white-space:normal;text-align:center}
+.hchamp{max-width:44em;margin:0 0 18px;padding:10px 14px;border-left:5px solid var(--gold);background:var(--card);border-radius:10px}
+.hchamp span{color:var(--soft)}
+.hw{max-width:44em;margin:6px 0 34px;padding:18px;border:2px solid var(--gold);border-radius:14px;background:var(--card)}
+.hw h3.hwhead{margin:0 0 4px}
+.hw .hwintro{margin:0 0 16px;color:var(--soft)}
+.hw .msg{margin-bottom:18px}
+.hw .msg .mby{margin:0 0 10px;font-weight:700}
+.hw .hwsample{display:inline-block;margin:0 0 8px;padding:2px 10px;border:2px dashed var(--gold);border-radius:999px;font-size:14px;font-weight:700;letter-spacing:.04em;text-transform:uppercase}
+.hw details.hwearlier{border-top:1px solid var(--line);padding-top:12px}
+.hw details.hwearlier>summary{cursor:pointer;font-weight:700;font-size:1.05em;padding:6px 0;color:light-dark(var(--navy),#fff)}
+.hw details.hwearlier .msg{margin:14px 0 18px}
+.hw .hwparts{margin:0 0 14px}
+.hw .hwparts p{margin:0 0 10px}
+.hw .hwparts b{display:block;font-size:14px;letter-spacing:.04em;text-transform:uppercase;color:light-dark(#8a5a00,var(--gold2))}
+.hw .hwtruth{font-size:1.15em;font-weight:700}
+.hw .hwph{display:block;font-style:italic;font-weight:400;font-size:1rem;color:var(--soft);border:2px dashed var(--line);border-radius:10px;padding:8px 12px;margin-top:4px}
+.hw .hwbtns{display:flex;flex-wrap:wrap;gap:10px}
+.hw .hwcopied{margin:8px 0 0;font-size:15px}
 .msgfull{margin-top:18px;padding-top:6px;border-top:2px solid var(--gold)}
 .msgfull h4{font-size:1.2em;margin:26px 0 8px}
 .tellus{max-width:44em;margin-top:8px;padding:18px;border:2px solid var(--gold);border-radius:14px;background:var(--card)}
@@ -700,7 +718,7 @@ addEventListener('focus',check);
 /* A phone can keep an older copy of the site open for a long time. While the welcome is showing (nobody is typing then),
    look for a newer copy and, if there is one, open it fresh. Once per new copy, so it can't loop; does nothing if the
    check fails. Runs when the site opens and on each return. */
-const BUILD='20261230145047';let checking=false;
+const BUILD='20261230182143';let checking=false;
 function checkNew(){
   if(checking||BUILD.startsWith('__')||!window.fetch)return;checking=true;
   fetch(location.pathname+'?fresh='+Date.now(),{cache:'no-store',headers:{Range:'bytes=0-3999'}}).then(r=>r.ok?r.text():'').then(t=>{
@@ -1193,6 +1211,7 @@ addEventListener('blur',()=>{setTimeout(()=>{if(document.activeElement&&document
 <section class="band paper" id="health" data-tab="arenas">
   <div class="in">
     <h2>Health</h2>
+    <p class="hchamp"><b>Champion for Health:</b> Dr. Chris Meletis<br><span>Naturopathic doctor in Beaverton, Oregon</span></p>
     <div class="msgs">
       <article class="msg" id="msg-caring-for-the-temple" data-title="Caring for the Temple" data-date="2026-12-30">
         <h3>Caring for the Temple</h3>
@@ -2788,6 +2807,9 @@ const PRIV=[["table","The Kitchen Table","Our families and the next generation."
 const PUB=[["church","The Church","The whole body of believers, with Christ as its head.",["Serve in your local church","Pray for your pastor and leaders","Stand with believers beyond your own denomination"],["#church","Bring it to your church"]],["main","Main Street","Our neighbors, clubs and businesses.",["Invite one person to church","Bring the message to your club","Serve where your town has need"]],["health","Health","Your body is the temple now.",["Rest","Make the appointment you have been putting off","Drive someone to the doctor, and stay with them"],["#health","Caring for the Temple"]],["gov","Government at all levels","Holding leaders to the issues, and praying for them.",["Learn the issues before your officials","Write to officials and staff","Pray for leaders every week"],["#government","Issues and prayer"]],["square","The Public Square","School boards, planning and zoning, the American Legion, garden clubs and every public meeting.",["Speak at public meetings","Stand for Biblical values, with love","Bring others to stand with you"],["#square","How to speak at a meeting"]]];
 document.getElementById('arPriv').innerHTML=PRIV.map(card).join('');
 document.getElementById('arPub').innerHTML=PUB.map(card).join('');
+/* Arena Champions who have said yes (live). One entry per arena: name and an optional line about them. Open arenas get the invitation from the held champions line below. */
+const CHAMP={health:{name:'Dr. Chris Meletis',about:'Naturopathic doctor in Beaverton, Oregon'}};
+(()=>{const st=document.createElement('style');st.textContent='.ar.hasch{display:flex;flex-direction:column}.ar .champ{margin-top:auto;padding-top:14px;border-top:1px solid var(--line)}.ar.hasch>:nth-last-child(2){margin-bottom:14px}.champ h4{margin:0 0 4px;font-size:1rem;color:light-dark(var(--navy),#fff)}.champ p{margin:0 0 10px;font-size:.95em}.champ .btn{margin-top:2px}';document.head.appendChild(st);const nm=t=>t.replace(/^The /,'the ');const all=PRIV.concat(PUB),els=document.querySelectorAll('#arPriv .ar, #arPub .ar');all.forEach((a,i)=>{const el=els[i],c=CHAMP[a[0]];if(!el||!c||!c.name)return;const d=document.createElement('div');d.className='champ';d.innerHTML=`<h4>Champion for ${nm(a[1])}</h4><p><b>${c.name}</b></p>${c.about?`<p>${c.about}</p>`:''}`;el.classList.add('hasch');el.appendChild(d)})})();
 
 const item=(t,s,g)=>`<div class="item"><div><b>${t}</b><small>${s}</small></div>${g?`<span class="tag">${g}</span>`:''}</div>`;
 document.getElementById('toolList').innerHTML=[["Warrior's Proclamation card","Printable, pocket size","Coming soon"],["Daily \"I am persuaded\" proclamations","Pray, read and proclaim","Coming soon"],["Romans 12 study","Slides and notes for a small group","Coming soon"],["Be Unoffendable","Study slides","Coming soon"],["Speaking scripts","Introduction speech, A challenge to leadership, Protecting our children and more","Coming soon"],["\"I'm a Disciple of Christ\"","Song with chord sheet","Coming soon"]].map(x=>item(...x)).join('');
