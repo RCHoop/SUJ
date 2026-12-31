@@ -22,7 +22,7 @@
 <meta name="twitter:title" content="Standing Up For Jesus">
 <meta name="twitter:description" content="Ambassadors for Jesus, salt and light at the kitchen table, at work, in church, on Main Street, in government and in the public square.">
 <meta name="twitter:image" content="https://standingupforjesus.com/link-preview.png">
-<meta name="suj-build" content="20261231024242">
+<meta name="suj-build" content="20261231032145">
 <title>Standing Up For Jesus</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -291,6 +291,14 @@ input{font:inherit;font-size:16px;padding:12px;border-radius:10px;border:1.5px s
 .dmm h3{margin:0 0 8px}
 .dmm blockquote{margin:0 0 12px;border-left:4px solid var(--gold);padding:4px 0 4px 14px;font-family:Tinos,serif;font-size:19px}
 .dmm .fine{margin:12px 0 0}
+.hlink{max-width:44em;margin:0 0 18px}
+.hwar{max-width:44em;margin:10px 0 30px}
+.hwar h3{margin:0 0 4px}
+.hwar .hwintro{margin:0 0 12px;color:var(--soft)}
+.hamsg{border-top:1px solid var(--line);padding:4px 0}
+.hamsg>summary{cursor:pointer;font-weight:700;font-size:1.05em;padding:10px 0;color:light-dark(var(--navy),#fff)}
+.hamsg>div{padding:0 0 12px}
+.hamsg blockquote{margin:8px 0;border-left:4px solid var(--gold);padding:4px 0 4px 14px;font-family:Tinos,serif;font-size:18px}
 .hw{max-width:44em;margin:6px 0 34px;padding:18px;border:2px solid var(--gold);border-radius:14px;background:var(--card)}
 .hw h3.hwhead{margin:0 0 4px}
 .hw .hwintro{margin:0 0 16px;color:var(--soft)}
@@ -723,7 +731,7 @@ addEventListener('focus',check);
 /* A phone can keep an older copy of the site open for a long time. While the welcome is showing (nobody is typing then),
    look for a newer copy and, if there is one, open it fresh. Once per new copy, so it can't loop; does nothing if the
    check fails. Runs when the site opens and on each return. */
-const BUILD='20261231024242';let checking=false;
+const BUILD='20261231032145';let checking=false;
 function checkNew(){
   if(checking||BUILD.startsWith('__')||!window.fetch)return;checking=true;
   fetch(location.pathname+'?fresh='+Date.now(),{cache:'no-store',headers:{Range:'bytes=0-3999'}}).then(r=>r.ok?r.text():'').then(t=>{
@@ -1218,6 +1226,73 @@ addEventListener('blur',()=>{setTimeout(()=>{if(document.activeElement&&document
   <div class="in">
     <h2>Health</h2>
     <p class="hchamp"><b>Champion for Health:</b> Dr. Chris Meletis<br><span>Naturopathic doctor in Beaverton, Oregon</span></p>
+    <p class="hlink" data-hold="healthsplit">Getting strong yourself comes first. Dr. Chris's pieces on your own health and strength are in <a href="#strength">Training</a>. This page is about carrying the health message out to others.</p>
+    <span data-hold-end="healthsplit"></span>
+    <div class="dmm" data-hold="divinemed" id="divinemed">
+      <h3>Divine Medicine Ministry</h3>
+      <blockquote>“Freely you have received, freely give.” (Matthew 10:8, NKJV)</blockquote>
+      <p>Jesus said that when He sent His disciples out to care for hurting people. Our brother in Christ, Dr. Chris Meletis, took Him at His word.</p>
+      <p>Chris is our Champion for Health. He is a naturopathic doctor in Beaverton, Oregon, and through Divine Medicine Ministry he gives free care to people who need it. When somebody gives like that, people get a glimpse of Jesus.</p>
+      <a class="btn main" href="#msg-freely-give-full">Read the Whole Story &#8250;</a>
+      <p class="fine"><i>Divine Medicine is its own ministry. We don’t sell or recommend health products here.</i></p>
+    </div>
+    <span data-hold-end="divinemed"></span>
+    <article class="msg" data-hold="freelygive" id="msg-freely-give" data-title="Freely Give" data-date="2026-12-30">
+        <h3>Freely Give</h3>
+        <p class="msub">The story of Divine Medicine Ministry, and what it shows every warrior</p>
+        <p class="msum">Late one night in 1993, a naturopathic doctor named Chris Meletis sat at a red light and saw a mother at a bus stop with her two kids. He asked himself, “I wonder where they get their health care?” He couldn’t let go of that question. Out of it came clinics that gave thousands of free visits a year. You may not be a doctor. But Jesus gives every warrior somebody to notice, and something to give.</p>
+        <button class="btn main msgopen" type="button" aria-expanded="false" aria-controls="msg-freely-give-full">Read the Whole Story &#8250;</button>
+        <div class="msgfull" id="msg-freely-give-full" hidden>
+            <h4>A question at a red light</h4>
+            <p>It was 1993. Late one night, Dr. Chris Meletis was driving home from the naturopathic college in Portland, Oregon, where he worked. He stopped at a red light and saw a mother standing at a bus stop with her two kids.</p>
+            <blockquote>“I wonder where they get their health care?”</blockquote>
+            <p>That is <a href="https://nunm.edu/wp-content/uploads/Nexus-Summer-Fall-2010.pdf" target="_blank" rel="noopener">how his college remembers it</a>. A mother, two children and one question.</p>
+            <p>We have all sat at that light. We see somebody, we feel something, and then the light turns green and we drive on.</p>
+            <p>Chris didn’t let go of the question. Families needed care they couldn’t pay for. Students needed patients to learn from. So he and Dr. Laurent Chaix, with others beside them, helped set up a string of <a href="https://nunm.edu/2016/02/back-in-the-day-ncnms-early-community-clinics/" target="_blank" rel="noopener">community clinics</a> around Portland. The care was free or low cost. One clinic met in a church, with exam rooms set up near the pastor’s office. Another opened its doors downtown to people who were living on the street.</p>
+            <p>When the college placed Chris in its Hall of Fame in 2018, <a href="https://ndnr.com/national-university-of-natural-medicine-inducts-chris-d-meletis-n-d-into-nunm-hall-of-fame/" target="_blank" rel="noopener">the announcement</a> counted 12 clinics and upwards of 16,000 free visits a year.</p>
+            <p>Look what God can do with one question at a red light.</p>
+            <h4>Jesus saw them first</h4>
+            <p>Chris wasn’t the first to look at tired people and care. Listen to Matthew:</p>
+            <blockquote>“But when He saw the multitudes, He was moved with compassion for them, because they were weary and scattered, like sheep having no shepherd.” (Matthew 9:36, NKJV)</blockquote>
+            <p>He saw them. He was moved. And then He did something about it. He called His twelve disciples together and sent them out with these words:</p>
+            <blockquote>“Heal the sick, cleanse the lepers, raise the dead, cast out demons. Freely you have received, freely give.” (Matthew 10:8, NKJV)</blockquote>
+            <p>The Greek word for “freely” is dorean (doh-reh-AHN). It means as a gift, with nothing owed. Jesus had given them everything and never sent a bill. Now it was their turn to give.</p>
+            <p>It’s our turn too. We could never pay for what Jesus did for us on the cross. He paid for it. So whatever we give away, we are only passing on what we were given.</p>
+            <h4>What Divine Medicine does</h4>
+            <p>Today Chris is a naturopathic doctor in Beaverton, Oregon. He is a wonderful Christian man and a brother in Christ. Through Divine Medicine Ministry he gives free medical care to a lot of people who need it.</p>
+            <p>He has been in practice there since 1992. The question he asked at that red light is more than thirty years old, and he is still answering it.</p>
+            <p>Think about what free care can mean to a person. You don’t have to choose between the doctor and the groceries. You can finally ask about the thing that has been scaring you. And somebody treats you like you are worth their time, because in God’s eyes you are.</p>
+            <p>It brings to mind the way John prayed for his friend Gaius:</p>
+            <blockquote>“Beloved, I pray that you may prosper in all things and be in health, just as your soul prospers.” (3 John 1:2, NKJV)</blockquote>
+            <p>Body and soul, in the same prayer.</p>
+            <h4>Who takes care of the shepherd?</h4>
+            <p>Some of the people who need care are the ones who give it. Our pastors sit beside our hospital beds. Who sits beside theirs?</p>
+            <p>Remember Moses on the hill, with Israel fighting in the valley below. As long as he held up his hands, Israel was winning. But his arms got tired. So Aaron and Hur gave him a stone to sit on, and they stood on either side of him:</p>
+            <blockquote>“And Aaron and Hur supported his hands, one on one side, and the other on the other side; and his hands were steady until the going down of the sun.” (Exodus 17:12, NKJV)</blockquote>
+            <p>Joshua fought down in the valley. Up on the hill, two men held up their friend’s arms. It took all of them to win that day.</p>
+            <p>Your pastor’s arms may be tired right now. So may the arms of a nurse on the night shift, or a wife who is caring for a sick husband. You can be the one who stands beside them. You don’t need a medical degree for that. You need a chair, a name and a few minutes with the Father.</p>
+            <h4>Health for the whole army</h4>
+            <p>So why tell this story here? Because health is not the goal. Jesus is the goal. Health is one of the ways He gets us ready, and one of the ways we carry His love to somebody else.</p>
+            <p>Your body is the temple of the Holy Spirit (1 Corinthians 6:19). When we care for it, we are ready to stand where He puts us. When we care for someone else’s, we help another warrior back to their feet. And a person who would never walk into a church will often open the door to a neighbor with a pot of soup.</p>
+            <blockquote>“As each one has received a gift, minister it to one another, as good stewards of the manifold grace of God.” (1 Peter 4:10, NKJV)</blockquote>
+            <p>Chris gives what he was given. You give what you were given. Here is how that could look this week, wherever you stand:</p>
+            <ul><li><b>At the kitchen table:</b> Ask your children, “Who did you see today that looked lonely or sick?” Pray for that person by name, together.</li><li><b>At work:</b> Notice who has gone quiet. Offer to cover an hour so they can get to the doctor.</li><li><b>At church:</b> Ask your pastor, “How is your health, really?” Then take one thing off their plate this week.</li><li><b>On Main Street:</b> If you own a business, set aside one service a month for somebody who can’t pay. Give it the way Jesus said, with nothing owed.</li><li><b>In government:</b> Ask your county health office where people without insurance can go. Share what you learn, and speak up if the answer is nowhere.</li><li><b>In the public square:</b> Keep the address of a free clinic in your wallet. Somebody will need it.</li><li><b>In health care:</b> Give one hour to someone who can’t pay. Ask before you pray with them, and give the same good care either way.</li></ul>
+            <p>And tell them why. We can do it gently, but let’s not leave out His name. A ride to the doctor is a kindness. A ride to the doctor from someone who says, “Jesus loves you, and so do I,” may be the day everything changes.</p>
+            <h4>Who is at your red light?</h4>
+            <p>God may never ask you to start a clinic. He may ask you to roll down the window.</p>
+            <p>There is somebody you pass every week. You have already seen them. You may even have wondered about them. What if that wondering is the Holy Spirit, asking you to stop?</p>
+            <blockquote>“Assuredly, I say to you, inasmuch as you did it to one of the least of these My brethren, you did it to Me.” (Matthew 25:40, NKJV)</blockquote>
+            <p>That mother at the bus stop may never know what God started that night. But He knows. And He was there at the bus stop with her.</p>
+            <p><span class="sujname">Standing Up For Jesus</span> can start as simply as that. See them. Care. Freely give.</p>
+            <h4>Let’s pray</h4>
+            <p>Lord Jesus, You saw us when we were weary, and You stopped for us. Thank You for a gift we could never repay. Bless everyone who cares for the sick, and give strength to the ones who are hurting today. Hold up the arms of our pastors. Open our eyes this week to the person at our red light, and give us the courage to stop. Everything we have came from You. Help us give it freely.</p>
+            <p>To God be the Glory. Amen.</p>
+            <hr>
+            <p class="mcredit"><i>This article is for encouragement. It is not medical advice, and it doesn’t recommend any treatment or product. Please talk with your own doctor about your health. Divine Medicine Ministry is its own ministry, separate from Standing Up For Jesus.</i></p>
+            <p class="mcredit"><i>Scripture taken from the New King James Version®. Copyright © 1982 by Thomas Nelson. Used by permission. All rights reserved.</i></p>
+        </div>
+      </article>
+    <span data-hold-end="freelygive"></span>
     <div class="msgs">
       <article class="msg" id="msg-caring-for-the-temple" data-title="Caring for the Temple" data-date="2026-12-30">
         <h3>Caring for the Temple</h3>
@@ -1312,11 +1387,22 @@ addEventListener('blur',()=>{setTimeout(()=>{if(document.activeElement&&document
           <p>To God be the Glory. Amen.</p>
           <hr>
           <p class="mcredit"><i>This is teaching and encouragement from people who care about you. Your own doctor knows you, so please talk with them before you change your care. In an emergency in the United States, call 911.</i></p>
-          <p class="mcredit"><i>We name these people and places because we can learn from what they have done. None of them is connected with <span class="sujname">Standing Up For Jesus</span>, and none has endorsed it. We are not recommending any treatment or product they offer. Details were checked on December 30, 2026.</i></p>
+          <p class="mcredit"><i>We name the clinics, practitioners and churches under “They are already doing it” because we can learn from what they have done. None of them is connected with <span class="sujname">Standing Up For Jesus</span>, and none has endorsed it. We are not recommending any treatment or product that anyone named on this page offers. Details were checked on December 30, 2026.</i></p>
           <p class="mcredit"><i>Scripture taken from the New King James Version®. Copyright © 1982 by Thomas Nelson. Used by permission. All rights reserved.</i></p>
         </div>
       </article>
     </div>
+    <div class="hwar" data-hold="healtharenas" id="carryit">
+      <h3>Carry it into every arena</h3>
+      <p class="hwintro">One short health message for each arena. Tap one to read it, then take it with you.</p>
+      <details class="hamsg"><summary>The Kitchen Table: Whose are you?</summary><div><p>Before a warrior goes out, somebody has to feed them. The table does that, and it feeds more than the body. It’s where a child learns whose they are. So tell them. God made your body. Jesus paid for you with His own life. When you belong to Him, the Holy Spirit lives in you. A child who knows that has an answer ready when a screen says something different.</p><blockquote>“You shall teach them diligently to your children, and shall talk of them when you sit in your house, when you walk by the way, when you lie down, and when you rise up.” (Deuteronomy 6:7, NKJV)</blockquote><p><b>This week:</b> Eat one meal with the phones in another room. Read 1 Corinthians 6:19-20 out loud and ask, “What does that mean for us?”</p></div></details>
+      <details class="hamsg"><summary>The Work Place: Rest, then work</summary><div><p>Elijah was worn out, and he told God he had had enough. God didn’t start with a lecture. He let him sleep. Then He sent an angel with fresh bread and water. A tired warrior gets short with people, and the people you work with notice. Your body is God’s temple on a deadline too.</p><blockquote>“Arise and eat, because the journey is too great for you.” (1 Kings 19:7, NKJV)</blockquote><p><b>This week:</b> Pick one night, stop on time and go to bed early. The CDC says adults need at least seven hours of sleep. Then pray for one coworker before you start the day.</p></div></details>
+      <details class="hamsg"><summary>The Church: Ask twice</summary><div><p>Look down your row on Sunday. Every believer sitting there is a temple of the Holy Spirit, and some of them are hurting. They will tell you they’re fine. Some are sick. Some are worn out from caring for someone who is. Nobody in God’s army should have to carry that alone.</p><blockquote>“Bear one another’s burdens, and so fulfill the law of Christ.” (Galatians 6:2, NKJV)</blockquote><p><b>This week:</b> Call one person who is sick, or who is caring for someone sick. Ask, “What can I take off your hands?” Then go and do it.</p></div></details>
+      <details class="hamsg"><summary>Main Street: Be ready to stop</summary><div><p>The good Samaritan was on his way somewhere else. He stopped anyway, and he used what he had with him. “Glorify God in your body” can look like that. It can be your two hands, ready when a neighbor goes down in the hardware store. The American Heart Association says CPR given right away can double or triple a person’s chance of living through cardiac arrest.</p><blockquote>“Go and do likewise.” (Luke 10:37, NKJV)</blockquote><p><b>This week:</b> Sign up for a CPR class, and take a friend. If someone collapses, call 911 first.</p></div></details>
+      <details class="hamsg"><summary>Government at all levels: Speak for the ones who can’t</summary><div><p>God made every body. He made the baby in the womb, the man who can’t walk and the grandmother in the nursing home. Laws and budgets reach every one of them, and many of them can’t come to the microphone. No official gets to decide what a life is worth. God already has. So we speak, with truth and with respect.</p><blockquote>“Open your mouth for the speechless, in the cause of all who are appointed to die.” (Proverbs 31:8, NKJV)</blockquote><p><b>This week:</b> Write to one official about protecting life. Then pray for that official by name, for their health and their family too.</p></div></details>
+      <details class="hamsg"><summary>The Public Square: Steady before you speak</summary><div><p>People see you before they hear you. They see the tight jaw and the pointed finger. If the Holy Spirit lives in you, let them see that first. A calm voice carries the truth a long way, and you don’t have to leave any of the truth out.</p><blockquote>“Let every man be swift to hear, slow to speak, slow to wrath.” (James 1:19, NKJV)</blockquote><p><b>This week:</b> Before the meeting, eat something, take a slow breath and pray for the person most likely to disagree with you. Then stand up and say it.</p></div></details>
+    </div>
+    <span data-hold-end="healtharenas"></span>
   </div>
 </section>
 
@@ -2200,6 +2286,118 @@ addEventListener('blur',()=>{setTimeout(()=>{if(document.activeElement&&document
 </details>
     </div>
     <p style="margin-top:18px">After week 12, start again. Each time around, we go a little deeper.</p>
+  </div>
+</section>
+
+<section class="band" id="strength" data-tab="joinus">
+  <div class="in">
+    <h2>Health and strength</h2>
+    <p class="big" style="max-width:40em">Every warrior needs maximum health and strength. The armor of God goes on a real body, one that has to eat, sleep and carry a load.</p>
+    <p style="max-width:44em">These short pieces are adapted from the work of our brother in Christ Dr. Chris Meletis, our Champion for Health. Read one, try the one thing it asks this week, and get strong for the work in front of you. When you are ready to carry this out to others, go to the <a href="#health">Health arena</a>.</p>
+    <div class="hw" id="healthWriters" data-hold="healthwriters">
+      <h3 class="hwhead">From Dr. Chris</h3>
+      <p class="hwintro">The newest one is first.</p>
+      <div id="hwList">
+        <article class="msg" id="msg-thanks-first-bite" data-title="Thanks Before the First Bite" data-by="Dr. Chris Meletis" data-credit="Adapted from the work of Dr. Chris Meletis">
+          <h3>Thanks Before the First Bite</h3>
+          <p class="mby">Adapted from the work of Dr. Chris Meletis</p>
+          <div class="hwparts">
+            <p class="hwverse"><b>The verse</b>“And Jesus took the loaves, and when He had given thanks He distributed them to the disciples.” (John 6:11, NKJV)</p>
+            <p class="hwtruth"><b>Say it to a friend</b>Your body was made to eat in peace. Stop and thank God before the first bite.</p>
+            <p class="hwdo"><b>This week</b>Before one meal each day, put down the fork. Take a slow breath and thank God out loud for one thing. Then eat.</p>
+          </div>
+          <div class="hwbtns">
+            <button class="btn main msgopen" type="button" aria-expanded="false" aria-controls="msg-thanks-first-bite-full">Read the Whole Story &#8250;</button>
+            <button class="btn" type="button" data-sharehw>Share this piece</button>
+          </div>
+          <p class="hwcopied" hidden></p>
+          <div class="msgfull" id="msg-thanks-first-bite-full" hidden>
+            <h4>Two rabbits, one field</h4>
+            <p>Dr. Chris Meletis asks his patients to picture two rabbits in the same field. One is nibbling clover in the sunshine. The other is running for its life.</p>
+            <p>Which one is ready to eat?</p>
+            <p>Now think about lunch yesterday. Nothing was chasing you. But the phone was buzzing, the news was on and the boss wanted an answer. Your body may have felt chased anyway.</p>
+            <p>God gave us an alarm for real danger. It sends our strength to our muscles so we can fight or run. That is a good gift when there’s a bear. But digestion works best when we are at rest, and a body that stays on alarm can cramp, bloat or feel sick.</p>
+            <p>So Dr. Chris asks people to do something simple. Slow down before you eat. Take a breath. Turn your mind to being fed, and be grateful. Then taste your food, with the screens put away.</p>
+            <p>Researchers are still learning how much these habits help the stomach. They cost nothing, and you can start at supper.</p>
+            <h4>Jesus stopped first</h4>
+            <p>Look at what Jesus did on that hillside. There were about five thousand men, and He had five small loaves and two fish. If anyone had a reason to hurry, it was the disciples.</p>
+            <p>Jesus stopped and gave thanks. He did it before there was enough.</p>
+            <p>The Greek word is eucharisteo (yoo-khar-is-TEH-oh). Tucked inside it is charis (KHAR-is), the word for grace. Every time we give thanks, we are saying that what’s in front of us is a gift.</p>
+            <h4>Take it with you</h4>
+            <p>A warrior who eats on the run all day comes home with nothing left for the people at the table. So stop for a minute. Bow your head in the break room, in the truck or at the drive-through. Somebody may see you. That’s all right. They may ask why, and you’ll get to tell them who you were thanking.</p>
+            <p>If you are feeding a child or caring for a parent while your own plate gets cold, nobody here is scolding you. One breath and “Thank You, Jesus” is a whole prayer.</p>
+            <p>If your stomach keeps hurting, or something has changed, don’t wait on it. See your doctor.</p>
+            <hr>
+            <p class="mcredit"><i>This is for encouragement. It is not medical advice, so please talk with your own doctor about your health. The health ideas are adapted from Dr. Chris Meletis, “Philosophy Meets Science: Mental Health in a Pandemic,” Naturopathic Doctor News &amp; Review, April 2022. The Scripture and the words about faith were added by Standing Up For Jesus.</i></p>
+          </div>
+        </article>
+        <article class="msg" id="msg-the-load-you-carry" data-title="The Load You Carry" data-by="Dr. Chris Meletis" data-credit="Adapted from the work of Dr. Chris Meletis">
+          <h3>The Load You Carry</h3>
+          <p class="mby">Adapted from the work of Dr. Chris Meletis</p>
+          <div class="hwparts">
+            <p class="hwverse"><b>The verse</b>“A merry heart does good, like medicine, but a broken spirit dries the bones.” (Proverbs 17:22, NKJV)</p>
+            <p class="hwtruth"><b>Say it to a friend</b>Your mind and your body talk to each other all day long. Take care of them both.</p>
+            <p class="hwdo"><b>This week</b>Write down the one worry you carry the most. Give it to God out loud. Then tell one person you trust.</p>
+          </div>
+          <div class="hwbtns">
+            <button class="btn main msgopen" type="button" aria-expanded="false" aria-controls="msg-the-load-you-carry-full">Read the Whole Story &#8250;</button>
+            <button class="btn" type="button" data-sharehw>Share this piece</button>
+          </div>
+          <p class="hwcopied" hidden></p>
+          <div class="msgfull" id="msg-the-load-you-carry-full" hidden>
+            <h4>They talk to each other</h4>
+            <p>Have you ever had a hard phone call and felt it in your stomach? Or gone two nights without sleep and snapped at somebody you love?</p>
+            <p>That is your mind and your body talking. Dr. Chris Meletis writes that the two are far more connected than people once believed. When one is hurting, the other one feels it.</p>
+            <p>It goes both ways. Stress that goes on and on can raise your risk of high blood pressure and heart disease. It can wear on your memory and your focus too. And a body that is worn out, poorly fed or short on water can leave the mind foggy and the heart low.</p>
+            <h4>Small things help</h4>
+            <p>Dr. Chris points people back to the basics:</p>
+            <ul><li><b>Rest:</b> A good night’s sleep matters to your mind as much as your body.</li><li><b>Food:</b> Choose plain, simple food more often than food from a factory.</li><li><b>Water:</b> Even your thinking can suffer when you run dry. If your doctor has you limit fluids, follow your doctor.</li><li><b>Worry:</b> Don’t just carry it. Do something with it.</li></ul>
+            <h4>Where to put the load</h4>
+            <p>Solomon wrote about a broken spirit and dry bones long before anyone could measure stress. God already knew. He made the mind and the body, and He knows what a heavy heart does to both.</p>
+            <p>He also told us where to take it:</p>
+            <blockquote>“Be anxious for nothing, but in everything by prayer and supplication, with thanksgiving, let your requests be made known to God; and the peace of God, which surpasses all understanding, will guard your hearts and minds through Christ Jesus.” (Philippians 4:6-7, NKJV)</blockquote>
+            <p>Guard is a soldier’s word. The peace of Jesus stands watch over you. You were never meant to stand that watch alone.</p>
+            <p>Look around this week for the warrior who has gone quiet. Sit down next to them. Ask, “What are you carrying?” Then listen.</p>
+            <h4>If it won’t lift</h4>
+            <p>Some loads don’t lift with a good night’s sleep. Depression and anxiety are real, and they are not a sign of weak faith. Tell your doctor. Tell your pastor or a friend. If you are thinking about ending your life, please don’t wait. In the United States, call or text <a href="tel:988">988</a> right now, any hour. If you are in danger, call 911. We want you here.</p>
+            <hr>
+            <p class="mcredit"><i>This is for encouragement. It is not medical advice, so please talk with your own doctor about your health. The health ideas are adapted from Dr. Chris Meletis, “A Thriving Mind &amp; Body Ecology,” Naturopathic Doctor News &amp; Review, June 2021. The Scripture, the words about faith and the part called “If it won’t lift” were added by Standing Up For Jesus.</i></p>
+          </div>
+        </article>
+        <article class="msg" id="msg-still-bearing-fruit" data-title="Still Bearing Fruit" data-by="Dr. Chris Meletis" data-credit="Adapted from the work of Dr. Chris Meletis">
+          <h3>Still Bearing Fruit</h3>
+          <p class="mby">Adapted from the work of Dr. Chris Meletis</p>
+          <div class="hwparts">
+            <p class="hwverse"><b>The verse</b>“They shall still bear fruit in old age; they shall be fresh and flourishing.” (Psalm 92:14, NKJV)</p>
+            <p class="hwtruth"><b>Say it to a friend</b>We don’t get to choose our genes. We do get to choose some of today’s habits.</p>
+            <p class="hwdo"><b>This week</b>Get moving in a way you enjoy, and take somebody with you. While you’re out, ask how you can pray for them.</p>
+          </div>
+          <div class="hwbtns">
+            <button class="btn main msgopen" type="button" aria-expanded="false" aria-controls="msg-still-bearing-fruit-full">Read the Whole Story &#8250;</button>
+            <button class="btn" type="button" data-sharehw>Share this piece</button>
+          </div>
+          <p class="hwcopied" hidden></p>
+          <div class="msgfull" id="msg-still-bearing-fruit-full" hidden>
+            <h4>Wear and repair</h4>
+            <p>Think of an old truck. It’s been down a lot of dirt roads. It still runs because somebody kept taking care of it.</p>
+            <p>Dr. Chris Meletis often starts there with his patients. Life wears on us, he says, and the body keeps making repairs. We feel our age when the wear gets ahead of the repair.</p>
+            <p>Some of that is out of our hands. We were born with our genes, and sickness comes to people who did everything right. But some of it is in our hands, and it isn’t complicated.</p>
+            <h4>What’s in our hands</h4>
+            <ul><li><b>Move every day, and enjoy it.</b> The best exercise is the kind you’ll keep doing. Walk the dog. Work the garden. The CDC says regular activity lowers the risk of falls, heart disease and dementia, and it can help you live on your own longer.</li><li><b>Eat your greens.</b> Spinach, kale and lettuce are old-fashioned good food. In one study that followed almost 1,000 older adults, the ones who ate more leafy greens held on to their memory and thinking better. That doesn’t prove the greens did it, but it’s a good reason to pass the salad.</li><li><b>Get quiet.</b> A hurried mind wears on the body. For us, quiet means time with the Lord, with the Bible open and the television off.</li></ul>
+            <p>If you have a health condition, ask your doctor what kind of activity is right for you. If you take a blood thinner such as warfarin, talk with your doctor before you change how many greens you eat. They can change how the medicine works.</p>
+            <h4>Eighty-five and asking for a mountain</h4>
+            <p>Caleb was eighty-five when he went to Joshua. He could have asked for a rocking chair. He said, “Now therefore, give me this mountain” (Joshua 14:12, NKJV). There were giants on it.</p>
+            <p>Now look at Anna. She was a widow “of about eighty-four years.” She climbed no mountains. She “served God with fastings and prayers night and day” (Luke 2:37, NKJV). And she was there in the temple on the day Mary and Joseph carried in the baby Jesus.</p>
+            <p>One of them fought and one of them prayed. Both of them bore fruit.</p>
+            <p>So take care of the body God gave you. Not to look young, but to be ready. And if yours can’t do what it used to, you are not on the shelf. There is no retirement age in God’s army. Somebody younger than you needs your prayers, your stories and your steady faith.</p>
+            <p>What mountain is He showing you?</p>
+            <hr>
+            <p class="mcredit"><i>This is for encouragement. It is not medical advice, so please talk with your own doctor about your health. The health ideas are adapted from Dr. Chris Meletis, “Age-Related Diseases: Genetics Load the Gun, Lifestyle Pulls the Trigger,” Naturopathic Doctor News &amp; Review, October 2021. The Scripture and the words about faith were added by Standing Up For Jesus.</i></p>
+          </div>
+        </article>
+      </div>
+    </div>
+    <span data-hold-end="healthwriters"></span>
   </div>
 </section>
 
@@ -3198,12 +3396,14 @@ if(document.getElementById('pastors')){const pm=document.querySelector('#pastorL
   cards.push(pm?`<div class="newcard"><span class="kind">Pastors' Corner</span><b>${esc(pm.dataset.title||'A message from a pastor')}</b><small>${esc(pm.dataset.by||'')}</small><a class="btn main" href="#pastors">Read the message &#8250;</a></div>`
     :`<div class="newcard"><span class="kind">Pastors' Corner</span><b>Pastors from many churches, one Lord</b><small>Our first guest pastor's message is coming soon.</small><a class="btn main" href="#pastors">Visit Pastors' Corner &#8250;</a></div>`)}
 if(cards.length)box.innerHTML=cards.join('');else document.getElementById('newSite').hidden=true;})();
+/*line:healthwriters*/(()=>{const L=document.getElementById('hwList');if(!L)return;const esc=t=>String(t).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');const P=[...L.querySelectorAll(':scope>article.msg')];if(!P.length){document.getElementById('healthWriters').hidden=true;return}if(P.length>1){const d=document.createElement('details');d.className='hwearlier';d.innerHTML='<summary>Earlier ones ('+(P.length-1)+')</summary>';P.slice(1).forEach(p=>d.appendChild(p));L.appendChild(d);const op=()=>{const t=location.hash&&document.getElementById(decodeURIComponent(location.hash.slice(1)));if(t&&d.contains(t))d.open=true};addEventListener('hashchange',op);op()}L.closest('.hw').addEventListener('click',async e=>{const b=e.target.closest('[data-sharehw]');if(!b)return;const a=b.closest('article.msg'),url='https://standingupforjesus.com/#'+a.id,c=a.querySelector('.hwcopied'),tt=a.querySelector('.hwtruth'),t=!tt||tt.querySelector('.hwph')?'':(tt.innerText||tt.textContent).replace(/^\s*Say it to a friend\s*/i,'').trim(),cr=a.dataset.credit?', '+a.dataset.credit.charAt(0).toLowerCase()+a.dataset.credit.slice(1):(a.dataset.by?', by '+a.dataset.by:'');const d={title:a.dataset.title,text:a.dataset.title+cr+(t?'\n'+t:'')+'\nRead it here:',url};if(navigator.share){try{await navigator.share(d);return}catch(err){if(err&&err.name==='AbortError')return}}try{await navigator.clipboard.writeText(d.text+' '+url);c.textContent='Copied. Paste it into a text or email.'}catch(err){c.textContent='Share this address: '+url.replace('https://','')}c.hidden=false});const n=P[0],box=document.getElementById('newCards');if(box){box.insertAdjacentHTML('beforeend',`<div class="newcard"><span class="kind">Health and strength</span><b>${esc(n.dataset.title)}</b><small>${esc(n.dataset.credit||('By '+(n.dataset.by||'')))}</small><a class="btn main" href="#${n.id}">Read it &#8250;</a></div>`);const ns=document.getElementById('newSite');if(ns)ns.hidden=false}})();
 const ic={health:'<path d="M32 55C15 42 8 33 8 23c0-8 6-13 13-13 5 0 9 3 11 7 2-4 6-7 11-7 7 0 13 5 13 13 0 10-7 19-24 32z"/><rect x="29" y="18" width="6" height="22" fill="#fbf1dc" stroke="none"/><rect x="22" y="25" width="20" height="6" fill="#fbf1dc" stroke="none"/>',church:'<rect x="14" y="30" width="36" height="24"/><path d="M10 31L32 16L54 31z"/><rect x="29" y="4" width="6" height="14"/><rect x="25" y="8" width="14" height="4"/><rect x="27" y="40" width="10" height="14" rx="5" fill="#fbf1dc"/>',square:'<rect x="22" y="30" width="20" height="22"/><rect x="16" y="52" width="32" height="5"/><path d="M18 30h28l-3-6H21z"/><rect x="30" y="10" width="4" height="14"/><circle cx="32" cy="9" r="5"/>',table:'<rect x="8" y="22" width="48" height="6" rx="2"/><rect x="12" y="28" width="5" height="22"/><rect x="47" y="28" width="5" height="22"/><path d="M24 22v-8h16v8" fill="none" stroke-width="3"/>',work:'<rect x="8" y="20" width="48" height="32" rx="4"/><path d="M24 20v-7h16v7" fill="none" stroke-width="3"/><rect x="8" y="32" width="48" height="4" fill="#fbf1dc"/>',main:'<path d="M6 26l6-14h40l6 14z"/><rect x="10" y="26" width="44" height="26"/><rect x="18" y="34" width="10" height="18" fill="#fbf1dc"/><rect x="34" y="32" width="14" height="10" fill="#fbf1dc"/>',gov:'<path d="M32 6l24 12H8z"/><rect x="10" y="20" width="44" height="4"/><rect x="13" y="26" width="5" height="20"/><rect x="23" y="26" width="5" height="20"/><rect x="36" y="26" width="5" height="20"/><rect x="46" y="26" width="5" height="20"/><rect x="8" y="48" width="48" height="6"/>'};
 const card=a=>`<div class="ar"><svg viewBox="0 0 64 64" aria-hidden="true" fill="#d9a441" stroke="#d9a441">${ic[a[0]]}</svg><h3>${a[1]}</h3><p>${a[2]}</p><ul>${a[3].map(x=>`<li>${x}</li>`).join('')}</ul>${a[4]?`<p><a href="${a[4][0]}">${a[4][1]}</a></p>`:''}</div>`;
 const PRIV=[["table","The Kitchen Table","Our families and the next generation.",["Pray together at meals","Talk about faith with your children and grandchildren","Open your home to a neighbor"],["#families","Read the Kitchen Table column"]],["work","The Work Place","Where we spend most of our week.",["Be known for honest work","Speak of Jesus with grace when asked","Pray for coworkers by name"]]];
 const PUB=[["church","The Church","The whole body of believers, with Christ as its head.",["Serve in your local church","Pray for your pastor and leaders","Stand with believers beyond your own denomination"],["#church","Bring it to your church"]],["main","Main Street","Our neighbors, clubs and businesses.",["Invite one person to church","Bring the message to your club","Serve where your town has need"]],["gov","Government at all levels","Holding leaders to the issues, and praying for them.",["Learn the issues before your officials","Write to officials and staff","Pray for leaders every week"],["#government","Issues and prayer"]],["square","The Public Square","School boards, planning and zoning, the American Legion, garden clubs and every public meeting.",["Speak at public meetings","Stand for Biblical values, with love","Bring others to stand with you"],["#square","How to speak at a meeting"]]];
 const TOP=[["health","Health","Your body is the temple now.",["Rest","Make the appointment you have been putting off","Drive someone to the doctor, and stay with them"],["#health","Caring for the Temple"]]];
 document.getElementById('arTop').innerHTML=TOP.map(card).join('');
+/*line:healthwide*/(()=>{const st=document.createElement('style');st.textContent='@media(min-width:481px){#arTop{grid-template-columns:minmax(0,1fr)}#arTop .ar,#arTop .ar.hasch{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);column-gap:28px;align-items:start}#arTop .ar>*{grid-column:1}#arTop .ar>.champ{grid-column:2;grid-row:1/span 6;align-self:center;margin:0;border-top:0;border-left:1px solid var(--line);padding:6px 0 6px 24px}}';document.head.appendChild(st)})();/* Health box fills its row at computer width, Champion beside it (draft Dec 30). */
 document.getElementById('arPriv').innerHTML=PRIV.map(card).join('');
 document.getElementById('arPub').innerHTML=PUB.map(card).join('');
 /* Arena Champions who have said yes (live). One entry per arena: name and an optional line about them. Open arenas get the invitation from the held champions line below. */
