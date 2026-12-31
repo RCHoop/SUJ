@@ -22,7 +22,7 @@
 <meta name="twitter:title" content="Standing Up For Jesus">
 <meta name="twitter:description" content="Ambassadors for Jesus, salt and light at the kitchen table, at work, in church, on Main Street, in government and in the public square.">
 <meta name="twitter:image" content="https://standingupforjesus.com/link-preview.png">
-<meta name="suj-build" content="20261230222836">
+<meta name="suj-build" content="20261231012810">
 <title>Standing Up For Jesus</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -284,6 +284,7 @@ input{font:inherit;font-size:16px;padding:12px;border-radius:10px;border:1.5px s
 .msg .msub{margin:0 0 12px;color:var(--soft);font-style:italic}
 .msg .msum{font-size:1.12em;line-height:1.6;margin:0 0 16px}
 .msg .msgopen{white-space:normal;text-align:center}
+#pastorList .pastormsg~.storyempty{display:none}
 .hchamp{max-width:44em;margin:0 0 18px;padding:10px 14px;border-left:5px solid var(--gold);background:var(--card);border-radius:10px}
 .hchamp span{color:var(--soft)}
 .hw{max-width:44em;margin:6px 0 34px;padding:18px;border:2px solid var(--gold);border-radius:14px;background:var(--card)}
@@ -718,7 +719,7 @@ addEventListener('focus',check);
 /* A phone can keep an older copy of the site open for a long time. While the welcome is showing (nobody is typing then),
    look for a newer copy and, if there is one, open it fresh. Once per new copy, so it can't loop; does nothing if the
    check fails. Runs when the site opens and on each return. */
-const BUILD='20261230222836';let checking=false;
+const BUILD='20261231012810';let checking=false;
 function checkNew(){
   if(checking||BUILD.startsWith('__')||!window.fetch)return;checking=true;
   fetch(location.pathname+'?fresh='+Date.now(),{cache:'no-store',headers:{Range:'bytes=0-3999'}}).then(r=>r.ok?r.text():'').then(t=>{
@@ -1037,7 +1038,7 @@ addEventListener('blur',()=>{setTimeout(()=>{if(document.activeElement&&document
       <dt>Our vision</dt><dd>A community changed by Jesus' principles, where faith shapes every decision.</dd>
       <dt>Our mission</dt><dd>Mobilize believers to bring grace and truth into the public square, Main Street, the work place and the home.</dd>
       <dt>Our verse</dt><dd>"You are the light of the world. A city that is set on a hill cannot be hidden." Matthew 5:14</dd>
-      <dt>Our home</dt><dd>The Rose Motorsports Foundation, an IRS-approved 501(c)(3), is the ministry's financial home.</dd>
+      <dt>Our home</dt><dd><span class="sujname">Standing Up For Jesus</span> is operated by HOOPco, LLC.</dd>
     </dl>
   </div>
 </section>
@@ -2801,7 +2802,7 @@ addEventListener('blur',()=>{setTimeout(()=>{if(document.activeElement&&document
       <a class="btn main" href="#affiliate-link-books" rel="sponsored noopener" target="_blank">Shop Christian books</a>
     </div>
     <div class="list" id="storeList"></div>
-    <p style="font-size:.9em;margin-top:14px" hidden><b>About our store links.</b> These are affiliate links run by HOOPco LLC, which earns a small commission when you buy through them, at no extra cost to you. A purchase is not a gift to Standing Up For Jesus or the Rose Motorsports Foundation and is not tax-deductible.</p>
+    <p style="font-size:.9em;margin-top:14px" hidden><b>About our store links.</b> These are affiliate links run by HOOPco, LLC, which earns a small commission when you buy through them, at no extra cost to you. A purchase is not a gift to Standing Up For Jesus or the Rose Motorsports Foundation and is not tax-deductible.</p>
   </div>
 </section>
 
@@ -3083,7 +3084,7 @@ all.addEventListener('click',()=>{paged=!paged;root.classList.toggle('kjpaged',p
 
 <footer class="band">
   <div class="in row">
-    <div><b>Standing Up For Jesus</b><br>A ministry of the Rose Motorsports Foundation, a 501(c)(3).<br>Non-denominational. We stand with the whole Church, with a big C.</div>
+    <div><b>Standing Up For Jesus</b><br><span class="sujname">Standing Up For Jesus</span> is operated by HOOPco, LLC.<br>Non-denominational. We stand with the whole Church, with a big C.</div>
     <div>Join us. Pray with us. Share it with one person.<br><a href="sms:+19096412700?&amp;body=Hi%2C%20I%20would%20like%20more%20info%20about%20Standing%20Up%20For%20Jesus.">Text us for more info</a> <small class="fcoord">Rob Hooper, Ministry Coordinator</small><br><a href="#home" data-replay>See the welcome again</a></div>
   </div>
   <div class="in fcopy">
