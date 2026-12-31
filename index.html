@@ -22,7 +22,7 @@
 <meta name="twitter:title" content="Standing Up For Jesus">
 <meta name="twitter:description" content="Ambassadors for Jesus, salt and light at the kitchen table, at work, in church, on Main Street, in government and in the public square.">
 <meta name="twitter:image" content="https://standingupforjesus.com/link-preview.png">
-<meta name="suj-build" content="20261231012810">
+<meta name="suj-build" content="20261231024242">
 <title>Standing Up For Jesus</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -287,6 +287,10 @@ input{font:inherit;font-size:16px;padding:12px;border-radius:10px;border:1.5px s
 #pastorList .pastormsg~.storyempty{display:none}
 .hchamp{max-width:44em;margin:0 0 18px;padding:10px 14px;border-left:5px solid var(--gold);background:var(--card);border-radius:10px}
 .hchamp span{color:var(--soft)}
+.dmm{max-width:44em;margin:6px 0 30px;padding:18px;border:2px solid var(--gold);border-radius:14px;background:var(--card)}
+.dmm h3{margin:0 0 8px}
+.dmm blockquote{margin:0 0 12px;border-left:4px solid var(--gold);padding:4px 0 4px 14px;font-family:Tinos,serif;font-size:19px}
+.dmm .fine{margin:12px 0 0}
 .hw{max-width:44em;margin:6px 0 34px;padding:18px;border:2px solid var(--gold);border-radius:14px;background:var(--card)}
 .hw h3.hwhead{margin:0 0 4px}
 .hw .hwintro{margin:0 0 16px;color:var(--soft)}
@@ -719,7 +723,7 @@ addEventListener('focus',check);
 /* A phone can keep an older copy of the site open for a long time. While the welcome is showing (nobody is typing then),
    look for a newer copy and, if there is one, open it fresh. Once per new copy, so it can't loop; does nothing if the
    check fails. Runs when the site opens and on each return. */
-const BUILD='20261231012810';let checking=false;
+const BUILD='20261231024242';let checking=false;
 function checkNew(){
   if(checking||BUILD.startsWith('__')||!window.fetch)return;checking=true;
   fetch(location.pathname+'?fresh='+Date.now(),{cache:'no-store',headers:{Range:'bytes=0-3999'}}).then(r=>r.ok?r.text():'').then(t=>{
@@ -1170,6 +1174,7 @@ addEventListener('blur',()=>{setTimeout(()=>{if(document.activeElement&&document
   <div class="in">
     <h2>Where we stand up</h2>
     <p style="max-width:40em">Two divisions, seven arenas, one calling. Whether in a private place or a public one, we are Standing Up For Jesus. Pick the arena in front of you this week.</p>
+    <div class="arenas a2" id="arTop"></div>
     <h3 class="dv">Private<small>Where we live and work.</small></h3>
     <div class="arenas a2" id="arPriv"></div>
     <h3 class="dv">Public<small>Where we gather with others.</small></h3>
@@ -3196,12 +3201,14 @@ if(cards.length)box.innerHTML=cards.join('');else document.getElementById('newSi
 const ic={health:'<path d="M32 55C15 42 8 33 8 23c0-8 6-13 13-13 5 0 9 3 11 7 2-4 6-7 11-7 7 0 13 5 13 13 0 10-7 19-24 32z"/><rect x="29" y="18" width="6" height="22" fill="#fbf1dc" stroke="none"/><rect x="22" y="25" width="20" height="6" fill="#fbf1dc" stroke="none"/>',church:'<rect x="14" y="30" width="36" height="24"/><path d="M10 31L32 16L54 31z"/><rect x="29" y="4" width="6" height="14"/><rect x="25" y="8" width="14" height="4"/><rect x="27" y="40" width="10" height="14" rx="5" fill="#fbf1dc"/>',square:'<rect x="22" y="30" width="20" height="22"/><rect x="16" y="52" width="32" height="5"/><path d="M18 30h28l-3-6H21z"/><rect x="30" y="10" width="4" height="14"/><circle cx="32" cy="9" r="5"/>',table:'<rect x="8" y="22" width="48" height="6" rx="2"/><rect x="12" y="28" width="5" height="22"/><rect x="47" y="28" width="5" height="22"/><path d="M24 22v-8h16v8" fill="none" stroke-width="3"/>',work:'<rect x="8" y="20" width="48" height="32" rx="4"/><path d="M24 20v-7h16v7" fill="none" stroke-width="3"/><rect x="8" y="32" width="48" height="4" fill="#fbf1dc"/>',main:'<path d="M6 26l6-14h40l6 14z"/><rect x="10" y="26" width="44" height="26"/><rect x="18" y="34" width="10" height="18" fill="#fbf1dc"/><rect x="34" y="32" width="14" height="10" fill="#fbf1dc"/>',gov:'<path d="M32 6l24 12H8z"/><rect x="10" y="20" width="44" height="4"/><rect x="13" y="26" width="5" height="20"/><rect x="23" y="26" width="5" height="20"/><rect x="36" y="26" width="5" height="20"/><rect x="46" y="26" width="5" height="20"/><rect x="8" y="48" width="48" height="6"/>'};
 const card=a=>`<div class="ar"><svg viewBox="0 0 64 64" aria-hidden="true" fill="#d9a441" stroke="#d9a441">${ic[a[0]]}</svg><h3>${a[1]}</h3><p>${a[2]}</p><ul>${a[3].map(x=>`<li>${x}</li>`).join('')}</ul>${a[4]?`<p><a href="${a[4][0]}">${a[4][1]}</a></p>`:''}</div>`;
 const PRIV=[["table","The Kitchen Table","Our families and the next generation.",["Pray together at meals","Talk about faith with your children and grandchildren","Open your home to a neighbor"],["#families","Read the Kitchen Table column"]],["work","The Work Place","Where we spend most of our week.",["Be known for honest work","Speak of Jesus with grace when asked","Pray for coworkers by name"]]];
-const PUB=[["church","The Church","The whole body of believers, with Christ as its head.",["Serve in your local church","Pray for your pastor and leaders","Stand with believers beyond your own denomination"],["#church","Bring it to your church"]],["main","Main Street","Our neighbors, clubs and businesses.",["Invite one person to church","Bring the message to your club","Serve where your town has need"]],["health","Health","Your body is the temple now.",["Rest","Make the appointment you have been putting off","Drive someone to the doctor, and stay with them"],["#health","Caring for the Temple"]],["gov","Government at all levels","Holding leaders to the issues, and praying for them.",["Learn the issues before your officials","Write to officials and staff","Pray for leaders every week"],["#government","Issues and prayer"]],["square","The Public Square","School boards, planning and zoning, the American Legion, garden clubs and every public meeting.",["Speak at public meetings","Stand for Biblical values, with love","Bring others to stand with you"],["#square","How to speak at a meeting"]]];
+const PUB=[["church","The Church","The whole body of believers, with Christ as its head.",["Serve in your local church","Pray for your pastor and leaders","Stand with believers beyond your own denomination"],["#church","Bring it to your church"]],["main","Main Street","Our neighbors, clubs and businesses.",["Invite one person to church","Bring the message to your club","Serve where your town has need"]],["gov","Government at all levels","Holding leaders to the issues, and praying for them.",["Learn the issues before your officials","Write to officials and staff","Pray for leaders every week"],["#government","Issues and prayer"]],["square","The Public Square","School boards, planning and zoning, the American Legion, garden clubs and every public meeting.",["Speak at public meetings","Stand for Biblical values, with love","Bring others to stand with you"],["#square","How to speak at a meeting"]]];
+const TOP=[["health","Health","Your body is the temple now.",["Rest","Make the appointment you have been putting off","Drive someone to the doctor, and stay with them"],["#health","Caring for the Temple"]]];
+document.getElementById('arTop').innerHTML=TOP.map(card).join('');
 document.getElementById('arPriv').innerHTML=PRIV.map(card).join('');
 document.getElementById('arPub').innerHTML=PUB.map(card).join('');
 /* Arena Champions who have said yes (live). One entry per arena: name and an optional line about them. Open arenas get the invitation from the held champions line below. */
 const CHAMP={health:{name:'Dr. Chris Meletis',about:'Naturopathic doctor in Beaverton, Oregon'}};
-(()=>{const st=document.createElement('style');st.textContent='.ar.hasch{display:flex;flex-direction:column}.ar .champ{margin-top:auto;padding-top:14px;border-top:1px solid var(--line)}.ar.hasch>:nth-last-child(2){margin-bottom:14px}.champ h4{margin:0 0 4px;font-size:1rem;color:light-dark(var(--navy),#fff)}.champ p{margin:0 0 10px;font-size:.95em}.champ .btn{margin-top:2px}';document.head.appendChild(st);const nm=t=>t.replace(/^The /,'the ');const all=PRIV.concat(PUB),els=document.querySelectorAll('#arPriv .ar, #arPub .ar');all.forEach((a,i)=>{const el=els[i],c=CHAMP[a[0]];if(!el||!c||!c.name)return;const d=document.createElement('div');d.className='champ';d.innerHTML=`<h4>Champion for ${nm(a[1])}</h4><p><b>${c.name}</b></p>${c.about?`<p>${c.about}</p>`:''}`;el.classList.add('hasch');el.appendChild(d)})})();
+(()=>{const st=document.createElement('style');st.textContent='.ar.hasch{display:flex;flex-direction:column}.ar .champ{margin-top:auto;padding-top:14px;border-top:1px solid var(--line)}.ar.hasch>:nth-last-child(2){margin-bottom:14px}.champ h4{margin:0 0 4px;font-size:1rem;color:light-dark(var(--navy),#fff)}.champ p{margin:0 0 10px;font-size:.95em}.champ .btn{margin-top:2px}';document.head.appendChild(st);const nm=t=>t.replace(/^The /,'the ');const all=TOP.concat(PRIV,PUB),els=document.querySelectorAll('#arTop .ar, #arPriv .ar, #arPub .ar');all.forEach((a,i)=>{const el=els[i],c=CHAMP[a[0]];if(!el||!c||!c.name)return;const d=document.createElement('div');d.className='champ';d.innerHTML=`<h4>Champion for ${nm(a[1])}</h4><p><b>${c.name}</b></p>${c.about?`<p>${c.about}</p>`:''}`;el.classList.add('hasch');el.appendChild(d)})})();
 
 const item=(t,s,g)=>`<div class="item"><div><b>${t}</b><small>${s}</small></div>${g?`<span class="tag">${g}</span>`:''}</div>`;
 document.getElementById('toolList').innerHTML=[["Warrior's Proclamation card","Printable, pocket size","Coming soon"],["Daily \"I am persuaded\" proclamations","Pray, read and proclaim","Coming soon"],["Romans 12 study","Slides and notes for a small group","Coming soon"],["Be Unoffendable","Study slides","Coming soon"],["Speaking scripts","Introduction speech, A challenge to leadership, Protecting our children and more","Coming soon"],["\"I'm a Disciple of Christ\"","Song with chord sheet","Coming soon"]].map(x=>item(...x)).join('');
@@ -3235,6 +3242,7 @@ const VIEWNAMES=Object.assign({letter:'the welcome letter',start:'Start here'},N
 const LAND=new Set(['start','jesus','letterbox','bridgeteaser','paths']);
 /* Tabs whose landing view is its own section, with no menu (filled by the line below). */
 const NOMENU=new Set();
+/*line:arenaboxes*/LAND.add('stand');NOMENU.add('arenas');/* Arenas opens on "Where we stand up" and its seven arena boxes; Health and Main Street open from their boxes (draft Dec 30, Rob's question). */
 const root=document.documentElement;
 try{if(window.top===window)root.classList.add('shell')}catch(e){}
 root.classList.add('tabbed');
