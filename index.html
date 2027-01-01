@@ -22,7 +22,7 @@
 <meta name="twitter:title" content="Standing Up For Jesus">
 <meta name="twitter:description" content="Ambassadors for Jesus, salt and light at the kitchen table, at work, in church, on Main Street, in government and in the public square.">
 <meta name="twitter:image" content="https://standingupforjesus.com/link-preview.png">
-<meta name="suj-build" content="20261231032409">
+<meta name="suj-build" content="20270101001026">
 <title>Standing Up For Jesus</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -731,7 +731,7 @@ addEventListener('focus',check);
 /* A phone can keep an older copy of the site open for a long time. While the welcome is showing (nobody is typing then),
    look for a newer copy and, if there is one, open it fresh. Once per new copy, so it can't loop; does nothing if the
    check fails. Runs when the site opens and on each return. */
-const BUILD='20261231032409';let checking=false;
+const BUILD='20270101001026';let checking=false;
 function checkNew(){
   if(checking||BUILD.startsWith('__')||!window.fetch)return;checking=true;
   fetch(location.pathname+'?fresh='+Date.now(),{cache:'no-store',headers:{Range:'bytes=0-3999'}}).then(r=>r.ok?r.text():'').then(t=>{
@@ -1579,7 +1579,7 @@ addEventListener('blur',()=>{setTimeout(()=>{if(document.activeElement&&document
       <p><b>For God, I will stand my ground.</b> "The Sovereign Lord is my strength." <span class="ref">Hab 3:19</span></p>
       <p><b>The Warrior's Prayer.</b> I am a child of Almighty God; Jesus is Lord of my life, and the Holy Spirit is my helper. God Himself has called me for His purposes. I choose God's path with my entire being. May God give me the strength I need to complete the course He has chosen. Amen.</p>
       <p class="ref" style="white-space:normal">Adapted from Allen Jackson Ministries.</p>
-      <p class="permnote">We are asking Allen Jackson Ministries for permission to share this proclamation. It is here for review until we hear back.</p>
+      <p class="permnote">Shared with permission of Allen Jackson Ministries.</p>
     </div>
   </div>
   <div class="in trainbox">
